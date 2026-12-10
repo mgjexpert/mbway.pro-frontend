@@ -54,9 +54,9 @@ export default function DashboardPage() {
       <Link className="brand" href="/"><span className="brand-mark">m</span> MBWAY.PRO</Link>
       <div className="side-link active">◫ &nbsp; Visão geral</div>
       <div className="side-link">↗ &nbsp; Transações</div>
-      <div className="side-link">▤ &nbsp; Reservas e planos</div>
+      <Link className="side-link" href="/dashboard/reservations">▤ &nbsp; Reservas e planos</Link>
       <div className="side-link">⌘ &nbsp; Integração API</div>
-      <div className="side-link">⚙ &nbsp; Definições</div>
+      <Link className="side-link" href="/admin">⚙ &nbsp; Administração</Link>
       <div className="sidebar-bottom">A tua conta está em modo de demonstração. As operações apresentadas são simuladas.</div>
     </aside>
     <section className="dash-main">
@@ -77,7 +77,7 @@ export default function DashboardPage() {
       <div className="dash-panel">
         <h2>Próximo passo</h2>
         <p className="muted" style={{lineHeight:1.65}}>Explora o painel e completa os dados da tua empresa. Quando estiveres preparado, poderás escolher um plano, efetuar a reserva e iniciar a revisão operacional.</p>
-        <span className="demo-pill">Acesso de demonstração</span>
+        <span className="demo-pill">Acesso de demonstração</span><div style={{marginTop:18}}><Link className="btn btn-primary" href="/dashboard/reservations">Escolher plano e criar reserva ↗</Link></div>
       </div>
 
       <div className="dash-panel">
