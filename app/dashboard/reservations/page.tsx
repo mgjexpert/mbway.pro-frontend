@@ -6,6 +6,7 @@ import Link from "next/link";
 type Plan = { code: string; name: string; original_price_eur: number | string; current_price_eur: number | string; discount_percent: number | string; campaign_identifier?: string | null };
 type ApiResult = { data?: { plans?: Plan[] } ; error?: { message?: string } };
 type CreatedReservation = { id: string; status: string; tier_code: string; quantity: number; original_price_eur: number; discount_eur: number; total_eur: number; payment_state: string };
+type BankDetails = { method: string; beneficiary_name: string; iban: string; bic_swift: string; bank_name: string; country_code: string; currency: string; amount: number; reference: string; reservation_id: string };
 
 export default function ReservationPage() {
   const [plans,setPlans] = useState<Plan[]>([]);
@@ -14,7 +15,7 @@ export default function ReservationPage() {
   const [loading,setLoading] = useState(true);
   const [saving,setSaving] = useState(false);
   const [error,setError] = useState("");
-  const [reservation,setReservation] = useState<CreatedReservation|null>(null);
+  const [reservation,setReservation] = useState<CreatedReservation|null>(null);\n  const [bankDetails,setBankDetails] = useState<BankDetails|null>(null);\n  const [bankError,setBankError] = useState("");
   useEffect(() => {
     fetch("/api/plans",{cache:"no-store"}).then(async r => {
       const data = await r.json() as ApiResult;
@@ -26,12 +27,17 @@ export default function ReservationPage() {
   const selected = useMemo(()=>plans.find(p=>p.code===tier),[plans,tier]);
   const total = selected ? Number(selected.current_price_eur)*quantity : 0;
   async function createReservation() {
-    setSaving(true); setError(""); setReservation(null);
+    setSaving(true); setError(""); setReservation(null); setBankDetails(null); setBankError("");
     try {
       const response = await fetch("/api/reservations",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({tier_code:tier,quantity})});
       const result = await response.json();
       if(!response.ok) throw new Error(result.error?.message ?? "Não foi possível criar a reserva.");
-      setReservation(result.data as CreatedReservation);
+      const created = result.data as CreatedReservation;
+      setReservation(created);
+      const bankResponse = await fetch("/api/reservations/bank-details",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({reservation_id:created.id})});
+      const bankResult = await bankResponse.json();
+      if(bankResponse.ok) setBankDetails(bankResult.data as BankDetails);
+      else setBankError(bankResult.error?.message ?? "Dados bancários ainda indisponíveis.");
     } catch(e) { setError(e instanceof Error ? e.message : "Erro inesperado."); }
     finally { setSaving(false); }
   }
@@ -54,6 +60,17 @@ export default function ReservationPage() {
         <strong>Reserva criada — aguarda método de pagamento.</strong>
         <p>Referência: {reservation.id}</p><p>Total: €{Number(reservation.total_eur).toFixed(2)} · Estado: {reservation.status}</p>
         <p>Não foi cobrado qualquer valor. A conta continua em DEMO até confirmação do pagamento e revisão operacional.</p>
+        {bankDetails && <div style={{background:"#f7f8fa",border:"1px solid var(--line)",borderRadius:12,padding:16,marginTop:16}}>
+          <strong>Transferência bancária SEPA · EUR</strong>
+          <p style={{margin:"10px 0 4px"}}>Beneficiário: <strong>{bankDetails.beneficiary_name}</strong></p>
+          <p style={{margin:"4px 0"}}>IBAN: <strong>{bankDetails.iban}</strong></p>
+          <p style={{margin:"4px 0"}}>BIC/SWIFT: <strong>{bankDetails.bic_swift}</strong></p>
+          <p style={{margin:"4px 0"}}>Banco: {bankDetails.bank_name} · {bankDetails.country_code}</p>
+          <p style={{margin:"4px 0"}}>Valor: <strong>{bankDetails.currency} {Number(bankDetails.amount).toFixed(2)}</strong></p>
+          <p style={{margin:"4px 0"}}>Referência obrigatória: <strong>{bankDetails.reference}</strong></p>
+          <p className="muted" style={{fontSize:12,marginTop:10}}>A reserva só será considerada paga depois de confirmarmos a entrada efetiva dos fundos.</p>
+        </div>}
+        {bankError && <p className="muted">{bankError}</p>}
       </div>}
     </div>
   </main>;
