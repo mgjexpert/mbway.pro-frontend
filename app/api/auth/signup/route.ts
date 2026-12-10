@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { backendUrl, setSessionCookies } from "@/lib/auth-cookies";
+import { backendHeaders, backendUrl, setSessionCookies } from "@/lib/auth-cookies";
 
 export async function POST(request: NextRequest) {
   try {
     const payload = await request.json();
     const upstream = await fetch(`${backendUrl()}/api/auth/signup`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: backendHeaders({ "content-type": "application/json" }),
       body: JSON.stringify(payload),
       cache: "no-store",
     });
