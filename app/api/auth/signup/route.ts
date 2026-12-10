@@ -11,8 +11,12 @@ export async function POST(request: NextRequest) {
       cache: "no-store",
     });
     const result = await upstream.json();
-    const response = NextResponse.json(result, { status: upstream.status });
-    if (upstream.ok && result?.data?.session) setSessionCookies(response, result.data.session);
+    const session = result?.data?.session;
+    const safeResult = session
+      ? { ...result, data: { ...result.data, session: { established: true } } }
+      : result;
+    const response = NextResponse.json(safeResult, { status: upstream.status });
+    if (upstream.ok && session) setSessionCookies(response, session);
     return response;
   } catch {
     return NextResponse.json({ error: { code: "BACKEND_UNAVAILABLE", message: "Não foi possível contactar o serviço. Tenta novamente." } }, { status: 503 });
