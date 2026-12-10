@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { backendUrl } from "@/lib/auth-cookies";
+import { backendHeaders, backendUrl } from "@/lib/auth-cookies";
 
 export async function GET() {
   try {
-    const upstream = await fetch(`${backendUrl()}/api/plans`, { cache: "no-store" });
+    const upstream = await fetch(`${backendUrl()}/api/plans`, { headers: backendHeaders(), cache: "no-store" });
     const result = await upstream.json();
     return NextResponse.json(result, { status: upstream.status });
   } catch {
