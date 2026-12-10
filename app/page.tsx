@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PricingSection from "./pricing-section";
 
 const features = [
   { icon: "↗", title: "Uma integração clara", text: "Uma experiência consistente para o teu negócio, sem complexidade operacional desnecessária." },
@@ -51,7 +52,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" id="processo">
+      <PricingSection />\n\n      <section className="section" id="processo">
         <div className="section-heading">
           <div><span className="eyebrow">Começa com confiança</span><h2>Do registo à ativação.</h2></div>
           <p>Conhece primeiro a plataforma. A ativação operacional só acontece depois das verificações necessárias.</p>
