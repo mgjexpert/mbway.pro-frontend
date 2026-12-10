@@ -240,3 +240,36 @@ body:has(main.shell > .dash-panel) .field input,body:has(main.shell > .dash-pane
 @media (prefers-reduced-motion: reduce) {
  *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
 }
+
+
+/* Workspace refinement: merchant data surfaces and operations console */
+.dashboard-layout .sidebar { position:relative; }
+.dashboard-layout .sidebar:after { content:"";position:absolute;left:20px;right:20px;top:76px;height:1px;background:#ffffff1c; }
+.dashboard-layout .sidebar .brand { font-size:18px; }
+.dashboard-layout .side-link { transition:background .18s ease,color .18s ease; }
+.dashboard-layout .side-link:hover { background:#ffffff12;color:#fff; }
+.dashboard-layout .dash-main { padding-top:42px; }
+.dashboard-layout .dash-top { padding-bottom:22px;border-bottom:1px solid #dce2d9; }
+.dashboard-layout .dash-top h1 { font-size:34px; }
+.dashboard-layout .kpi { position:relative;overflow:hidden; }
+.dashboard-layout .kpi:before { content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#6d9a70;opacity:.75; }
+.dashboard-layout .kpi strong { letter-spacing:-1.4px; }
+.dashboard-layout .dash-panel { padding:27px; }
+.dashboard-layout .dash-panel h2 { font-size:20px; }
+.dashboard-layout .dash-panel .btn { margin-top:3px; }
+body:has(main.shell > article.dash-panel) main.shell > div:nth-of-type(1) { align-items:flex-end!important; }
+body:has(main.shell > article.dash-panel) main.shell > div:nth-of-type(1) h1 { font-size:40px!important;letter-spacing:-2px; }
+body:has(main.shell > article.dash-panel) main.shell > article.dash-panel { position:relative;overflow:hidden;padding:25px 27px;margin-bottom:14px;border-color:#dce2d9; }
+body:has(main.shell > article.dash-panel) main.shell > article.dash-panel:before { content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#6b9270; }
+body:has(main.shell > article.dash-panel) main.shell > article.dash-panel > div:first-child { padding-bottom:14px;border-bottom:1px solid #edf0e9; }
+body:has(main.shell > article.dash-panel) main.shell > article.dash-panel .field { margin:12px 0; }
+body:has(main.shell > article.dash-panel) main.shell > article.dash-panel .field label { color:#53645a; }
+body:has(main.shell > article.dash-panel) main.shell > article.dash-panel .btn-primary { min-height:43px; }
+body:has(main.shell > article.dash-panel) main.shell > article.dash-panel .demo-pill { border:1px solid #eadcb6; }
+@media (max-width:850px) {
+ .dashboard-layout .dash-main { padding-top:26px; }
+ .dashboard-layout .dash-top { flex-wrap:wrap; }
+ body:has(main.shell > article.dash-panel) main.shell { padding-top:22px!important; }
+ body:has(main.shell > article.dash-panel) main.shell > div:nth-of-type(1) { align-items:flex-start!important; }
+ body:has(main.shell > article.dash-panel) main.shell > div:nth-of-type(1) h1 { font-size:34px!important; }
+}
