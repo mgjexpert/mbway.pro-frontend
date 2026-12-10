@@ -15,7 +15,9 @@ export default function ReservationPage() {
   const [loading,setLoading] = useState(true);
   const [saving,setSaving] = useState(false);
   const [error,setError] = useState("");
-  const [reservation,setReservation] = useState<CreatedReservation|null>(null);\n  const [bankDetails,setBankDetails] = useState<BankDetails|null>(null);\n  const [bankError,setBankError] = useState("");
+  const [reservation,setReservation] = useState<CreatedReservation|null>(null);
+  const [bankDetails,setBankDetails] = useState<BankDetails|null>(null);
+  const [bankError,setBankError] = useState("");
   useEffect(() => {
     fetch("/api/plans",{cache:"no-store"}).then(async r => {
       const data = await r.json() as ApiResult;
