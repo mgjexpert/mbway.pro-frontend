@@ -1,39 +1,28 @@
 # MBWAY.PRO — Frontend & Design Implementation Brief
 
 ## Design direction
-
 Create a premium fintech experience: confident, clear, modern and conversion-oriented. Avoid generic crypto visuals, excessive neon, generic AI dashboard layouts and overused purple gradients.
 
-Research reviewed:
-- OpenDesign repository: collaborative AI design workspace, reusable design systems, prototype workflow and coding-agent integration.
-- Design prompts repository: 140 prompt library; relevant examples:
-  - High Contrast Landing Page: Swiss editorial typography, monochrome contrast and whitespace.
-  - AI System Configuration Console: technical dark operating-console patterns suitable for internal admin only.
-  - Glassmorphism Dashboard: warm light SaaS dashboard with KPI hierarchy, transactions and charts.
-
-Recommended MBWAY.PRO synthesis:
+Recommended synthesis:
 - Public landing: high-contrast editorial structure, strong typography, premium whitespace, restrained motion and a distinctive living mesh / soft gradient field used as background texture only.
 - Merchant dashboard: bright, calm, data-first fintech UI; readable tables, clear balances, restrained glass surfaces, strong status hierarchy.
-- Admin console: denser technical workspace; dark or neutral surfaces may be used selectively for provider/routing operations, but prioritise legibility over decorative cyberpunk styling.
-- Use one shared token system across all surfaces. Keep color semantics consistent and accessible.
-- Responsive first; keyboard accessible; respect reduced-motion preference.
+- Admin console: denser technical workspace; dark or neutral surfaces may be used selectively for provider/routing operations, prioritising legibility.
+- Shared design tokens, accessible color semantics, responsive layouts, keyboard access and reduced-motion support.
 
 ## Public website
-
 - Header: MBWAY.PRO identity, product, pricing, documentation, login.
-- Hero: clear proposition that MBWAY.PRO provides payment routes and a simple integration experience. Do not claim unsupported provider partnerships or guaranteed settlement speeds.
-- Tier cards: D0 Unlimited, D0 Limited, D3 Unlimited; display reservation price, commercial conditions and eligibility caveats.
-- Quantity selector: 1 / 3 / 5 or custom quantity; calculate total in EUR.
+- Hero: clear proposition that MBWAY.PRO provides payment routes and a simple integration experience. Do not claim unsupported partnerships or guaranteed settlement speeds.
+- Tier cards and promotional pricing:
+  - D0 Unlimited: base €500, initial promotion €400 (20% off).
+  - D0 Limited: base €200, initial promotion €180 (10% off).
+  - D3 Unlimited: €60, unchanged.
+- Prices are per reservation unit. Quantity selector: 1 / 3 / 5 or custom quantity; calculate totals server-side and client-side from trusted pricing response.
+- Show base price crossed out and promotion clearly; preserve campaign start/end and eligibility information.
 - How it works: register → explore demo → reserve → complete onboarding/review → activation.
-- Payment methods / regions: show only methods actually available and approved for the merchant's country and tier.
-- Dashboard preview: use synthetic data, never real merchant data.
 - FAQ, trust/security section, legal/compliance notes and footer.
-- CTA: create account / explore demo / reserve.
 
 ## Merchant registration and onboarding
-
 Allow registration and demo dashboard access before reservation payment.
-
 Collect progressively:
 - full name
 - email and verified contact
@@ -43,81 +32,56 @@ Collect progressively:
 - countries of operation
 - WhatsApp or Telegram (one required)
 - selected tier and quantity
+Do not ask for sensitive documents until required by the approved onboarding process.
 
-Do not ask for sensitive documents until required by the approved onboarding process. Keep progress saved and show missing fields.
-
-## Reservation checkout
-
-- Price catalog is denominated in EUR.
-- Fetch a fresh FX quote server-side before creating a reservation payment.
-- Show EUR base price, exchange rate/source timestamp, converted amount and final PIX amount in BRL if MisticPay PIX is the confirmed method.
-- Require explicit confirmation of the BRL amount.
-- Display QR code / copy-and-paste PIX instructions returned by backend.
-- Poll reservation status or subscribe to status updates; never trust browser redirect alone.
-- If quote expires, refresh and ask for confirmation again.
-- Clearly show pending / paid / failed / expired.
-- MisticPay public docs currently describe PIX in BRL and no sandbox; don't design a EUR card payment flow against that API.
+## Reservation checkout and payment methods
+- Catalog and reservation price remain in EUR.
+- PIX: MisticPay adapter, BRL only. Obtain fresh server-side FX quote, store source/rate/timestamp/expiry and require confirmation of exact BRL amount. Show QR and copy/paste instructions returned by backend. Confirm through verified webhook and server-side transaction status; never trust browser redirect.
+- Crypto and IBAN: show “Request instructions via WebChat”. The team provides instructions. Customer sends payment proof; the proof creates a manual review case and does not mark the reservation paid. Only an authorised human may confirm receipt of funds.
+- Display estimated onboarding as approximately 30 minutes after the team confirms receipt of funds. It is an estimate, not a guaranteed SLA.
+- PIX payment confirmation can be immediate when provider confirms it; merchant activation remains subject to any outstanding compliance and operational review.
+- If FX quote expires, refresh and ask for confirmation again.
 
 ## Demo dashboard
-
-- Use realistic synthetic records with a persistent DEMO label.
-- Show overview, sample transactions, wallet preview, route preview and API documentation preview.
-- Disable live payment actions, production API key creation, payouts and routing changes.
-- CTAs lead to finish onboarding / reserve.
-- Never mix demo records with production data.
+Use realistic synthetic records with a persistent DEMO label. Disable live payment actions, production API key creation, payouts and routing changes. Never mix demo records with production data.
 
 ## Merchant dashboard
+Overview: gross volume, MBWAY.PRO fee, net amount, pending, available (only where legally/operationally meaningful); transactions; merchant-safe references/statuses; API keys after activation; webhooks; settlements; onboarding status; support via WebChat, Telegram or WhatsApp.
 
-- Overview: gross volume, MBWAY.PRO fee, net amount, pending, available (only where legally/operationally meaningful).
-- Transactions: searchable table with MBWAY.PRO references and statuses.
-- Routes: merchant-friendly route names only; no underlying provider labels.
-- API keys: create/revoke only after activation; show secret once.
-- Webhooks: merchant endpoint management and delivery history.
-- Wallet / settlements: clear pending vs available vs paid-out semantics.
-- Profile and onboarding status.
-- Help / AI onboarding chat.
-
-Never display a line item called Provider Fee. Show one consolidated MBWAY.PRO fee according to the merchant's contract. Never expose Stripe, XPAY, MisticPay, internal account labels, route decisions or upstream errors.
+Never show Provider Fee, Stripe, XPAY, MisticPay, internal account labels, route decisions or upstream errors.
 
 ## Admin console
-
-Admin-only screens:
-1. Overview and operations health.
-2. Provider Connections:
-   - Provider dropdown (Stripe initially).
-   - Account Name (free text, e.g. Conta A).
-   - Internal Comments.
-   - Secret API Key field.
-   - Publishable Key field (optional).
-   - Validate & Connect action.
-   - Connected status, internal account ID, country, currencies, balance snapshot, available methods, webhook status, last health check.
-   - Mask secret forever after save; allow rotate/revoke, not reveal.
-3. Tiers and pricing.
-4. Routing policies: global, tier, merchant and currency overrides; single, threshold, weighted, manual.
+1. Operations overview and health.
+2. Provider Connections with provider dropdown, account name, internal comments, secret key, optional publishable key, Validate & Connect, status, balance/capabilities and webhook setup.
+3. Tiers, base pricing and promotion campaigns.
+4. Routing policies and overrides.
 5. Merchant management and activation queue.
-6. Reservations and payment status.
-7. Transactions and reconciliation.
-8. Ledger / settlements.
-9. Audit log.
-10. Support inbox / AI assistant handoff.
+6. Reservations and manual Crypto/IBAN payment review queue, including proof and operator confirmation.
+7. Transactions, reconciliation and ledger.
+8. Customer inbox: unified WebChat, Telegram and WhatsApp conversations.
+9. OpenBot task queue, agent assignment, approvals and audit.
+10. Digital Business Services catalogue, quotes and orders.
+11. Social content calendar and approval workflow (future controlled rollout).
 
-Provider labels and internal notes may appear only in this admin console, protected by admin role and audit log.
+Provider labels and internal notes may appear only in authorised admin views.
 
-## AI onboarding webchat
+## OpenBot operating team
+Dedicated roles: Operations Orchestrator; Onboarding & Customer Success; Payments Operations; Customer Support; Digital Business Consultant; Social Media & Content. Human Operations Lead owns approvals.
 
-The webchat is an assistant, not an autonomous financial operator. It can answer questions, gather onboarding information, explain tiers and guide the reservation checkout. It must not activate merchants, create live credentials, change routing, view provider credentials or claim a payment is confirmed. Backend tools must be allowlisted and tenant-scoped. Human review remains mandatory.
+Agents may explain, collect, classify, draft, research within approved scope, create tasks and escalate. They may not confirm funds, approve compliance, activate merchants, create production keys, change routing, issue refunds, alter ledger entries or publish content without explicit approval.
 
-## States and copy
+## Digital Business Services
+Initial service concepts: Campaign Analysis, Lead Research, Creative Prompt Packs, Sales Page/Landing Page and Growth Consultation. Service catalogue is configurable with scope, pricing model, deliverables, fulfilment owner and approval gates.
 
-Use clear merchant-facing statuses: Demo, Profile incomplete, Reservation awaiting payment, Payment confirmed, Under review, Active, Suspended. Do not expose upstream provider state names.
+SMM panel services and temporary numbers are future categories, disabled until supplier, legal, platform-policy, privacy and anti-abuse reviews pass. Temporary numbers must not be used to bypass identity checks or platform safeguards.
 
 ## Quality gates
-
-- Mobile and desktop responsive.
-- WCAG AA contrast and keyboard access.
-- Reduced motion support.
-- No secrets in client bundles.
-- No provider metadata in merchant network responses.
+- RLS and backend tenant authorization tested.
+- No secrets in client bundles or logs.
+- Payment creation and webhooks idempotent.
+- Unknown payment outcomes reconciled before fallback.
+- Manual proof cannot mark payment paid without human confirmation.
+- AI tools are allowlisted, tenant-scoped, permissioned and audited.
+- Merchant DTOs contain no provider identifiers or upstream errors.
 - Demo/production data isolation.
-- Empty, loading, error and pending states for every data-driven view.
-- End-to-end tests for registration, demo, reservation checkout and activation.
+- End-to-end tests for registration, demo, reservation, review and activation.
