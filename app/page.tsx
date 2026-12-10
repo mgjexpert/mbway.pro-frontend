@@ -2,74 +2,86 @@ import Link from "next/link";
 import PricingSection from "./pricing-section";
 
 const features = [
-  { icon: "↗", title: "Uma integração clara", text: "Uma experiência consistente para o teu negócio, sem complexidade operacional desnecessária." },
-  { icon: "◎", title: "Visibilidade operacional", text: "Acompanha atividade, estados e informação essencial num único espaço." },
-  { icon: "⌘", title: "Preparado para crescer", text: "Uma plataforma pensada para evoluir com as necessidades e o volume do teu negócio." },
+  { number: "01", title: "Uma operação, uma visão", text: "Acompanha a atividade da tua conta e consulta a informação essencial num único espaço." },
+  { number: "02", title: "Controlo sem ruído", text: "Estados claros, processos acompanhados e uma experiência pensada para o dia a dia do teu negócio." },
+  { number: "03", title: "Cresce ao teu ritmo", text: "Começa por explorar a plataforma. A ativação operacional acontece depois das verificações necessárias." },
 ];
-
 const steps = [
-  ["01", "Criar conta", "Regista-te e confirma o teu endereço de email."],
-  ["02", "Explorar a DEMO", "Conhece o painel e a experiência antes de reservar."],
-  ["03", "Escolher um plano", "Seleciona a modalidade adequada à tua operação."],
-  ["04", "Revisão e ativação", "Conclui o onboarding e aguarda a validação operacional."],
+  ["01", "Criar conta", "Regista a tua empresa e confirma o endereço de email."],
+  ["02", "Conhecer a plataforma", "Explora o painel DEMO e percebe como funciona a operação."],
+  ["03", "Escolher um plano", "Seleciona a modalidade adequada e cria a tua reserva."],
+  ["04", "Revisão e ativação", "A equipa valida a informação e acompanha os próximos passos."],
 ];
 
 export default function HomePage() {
   return (
-    <main className="shell">
+    <main className="shell landing-shell">
       <header className="topbar">
-        <Link className="brand" href="/"><span className="brand-mark">m</span> MBWAY.PRO</Link>
-        <nav className="navlinks">
-          <a href="#plataforma">Plataforma</a>\n          <a href="#planos">Planos</a>
+        <Link className="brand" href="/"><span className="brand-mark">m</span><span>MBWAY.PRO</span></Link>
+        <nav className="navlinks" aria-label="Navegação principal">
+          <a href="#plataforma">Plataforma</a>
+          <a href="#planos">Planos</a>
           <a href="#processo">Como funciona</a>
           <Link href="/login">Entrar</Link>
           <Link className="btn btn-primary" href="/register">Criar conta <span>↗</span></Link>
         </nav>
       </header>
 
-      <section className="hero">
+      <section className="hero hero-editorial">
+        <div className="hero-grain" aria-hidden="true" />
+        <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+        <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
         <div className="hero-content">
-          <span className="eyebrow">Infraestrutura de pagamentos para negócios</span>
-          <h1>Os pagamentos do teu negócio. Mais simples.</h1>
-          <p>Uma plataforma para acompanhar a tua operação de pagamentos, gerir a tua conta e crescer com mais clareza e controlo.</p>
+          <span className="eyebrow eyebrow-light">Infraestrutura de pagamentos para negócios</span>
+          <p className="hero-kicker">A tua operação merece clareza.</p>
+          <h1>Pagamentos em movimento. <em>Negócios no controlo.</em></h1>
+          <p className="hero-description">Uma plataforma para gerir a tua conta, acompanhar a operação e preparar o próximo passo do teu negócio — com informação clara em cada etapa.</p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" href="/register">Começar gratuitamente <span>↗</span></Link>
-            <Link className="btn btn-light" href="/login">Já tenho conta</Link>
+            <Link className="btn btn-accent" href="/register">Começar agora <span>↗</span></Link>
+            <Link className="hero-text-link" href="/login">Já tenho conta <span>→</span></Link>
           </div>
-          <div className="hero-note">Acesso DEMO disponível antes de qualquer reserva. Sem compromisso.</div>
+          <div className="hero-footnote"><span className="status-dot" /> Explora a DEMO antes de fazer qualquer reserva.</div>
         </div>
+        <div className="hero-index" aria-hidden="true"><span>MBWAY.PRO</span><span>01 / 04</span></div>
       </section>
 
-      <section className="section" id="plataforma">
+      <section className="payment-rail" aria-label="Informação sobre métodos de pagamento">
+        <span className="payment-rail-label">Ecossistema de pagamentos</span>
+        <div className="payment-rail-copy"><span>Métodos de pagamento</span><i /> <small>Disponibilidade sujeita a integração e validação contratual.</small></div>
+      </section>
+
+      <section className="section section-editorial" id="plataforma">
         <div className="section-heading">
-          <div><span className="eyebrow">Uma plataforma, uma visão</span><h2>Menos dispersão.<br/>Mais controlo.</h2></div>
-          <p>Uma experiência única para o comerciante. A complexidade de integração e operação fica do lado da plataforma.</p>
+          <div><span className="eyebrow">Uma plataforma, uma visão</span><h2>Menos dispersão.<br/><em>Mais direção.</em></h2></div>
+          <p>O essencial da tua operação, apresentado de forma simples. Acompanha a conta, compreende os estados e avança com confiança.</p>
         </div>
-        <div className="feature-grid">
-          {features.map((feature) => <article className="feature-card" key={feature.title}>
-            <div className="feature-icon">{feature.icon}</div><h3>{feature.title}</h3><p>{feature.text}</p>
+        <div className="feature-grid feature-editorial-grid">
+          {features.map((feature) => <article className="feature-card feature-editorial" key={feature.number}>
+            <span className="feature-number">{feature.number}</span><div className="feature-rule" /><h3>{feature.title}</h3><p>{feature.text}</p><span className="feature-arrow">↗</span>
           </article>)}
         </div>
       </section>
 
-      <PricingSection />\n\n      <section className="section" id="processo">
+      <PricingSection />
+
+      <section className="section process-section" id="processo">
         <div className="section-heading">
-          <div><span className="eyebrow">Começa com confiança</span><h2>Do registo à ativação.</h2></div>
-          <p>Conhece primeiro a plataforma. A ativação operacional só acontece depois das verificações necessárias.</p>
+          <div><span className="eyebrow">Começa com confiança</span><h2>Do primeiro acesso<br/><em>à ativação.</em></h2></div>
+          <p>Conhece primeiro a plataforma. Cada etapa é acompanhada e a ativação só acontece depois das verificações necessárias.</p>
         </div>
-        <div className="steps">
+        <div className="steps steps-editorial">
           {steps.map(([number, title, description]) => <article className="step" key={number}>
             <span className="step-number">{number}</span><h3>{title}</h3><p>{description}</p>
           </article>)}
         </div>
       </section>
 
-      <section className="cta-band">
-        <div><h2>Conhece a MBWAY.PRO.</h2><p>Cria a tua conta e explora o painel DEMO.</p></div>
-        <Link className="btn btn-light" href="/register">Criar conta <span>↗</span></Link>
+      <section className="cta-band cta-editorial">
+        <div><span className="eyebrow eyebrow-light">O próximo passo começa aqui</span><h2>Mais clareza para<br/>a tua operação.</h2><p>Cria a tua conta e explora o painel de demonstração.</p></div>
+        <Link className="btn btn-accent" href="/register">Conhecer a MBWAY.PRO <span>↗</span></Link>
       </section>
 
-      <footer className="footer"><span>© {new Date().getFullYear()} MBWAY.PRO</span><span>Uma experiência simples para operações de pagamento.</span></footer>
+      <footer className="footer footer-editorial"><span>© {new Date().getFullYear()} MBWAY.PRO</span><span>Uma experiência clara para operações de pagamento.</span><Link href="/login">Acesso à conta ↗</Link></footer>
     </main>
   );
 }
