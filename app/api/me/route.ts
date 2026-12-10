@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { backendUrl, clearSessionCookies } from "@/lib/auth-cookies";
+import { backendHeaders, backendUrl, clearSessionCookies } from "@/lib/auth-cookies";
 
 export async function GET() {
   const jar = await cookies();
@@ -8,7 +8,7 @@ export async function GET() {
   if (!token) return NextResponse.json({ error: { code: "UNAUTHENTICATED", message: "Sessão não encontrada." } }, { status: 401 });
   try {
     const upstream = await fetch(`${backendUrl()}/api/me`, {
-      headers: { authorization: `Bearer ${token}` },
+      headers: backendHeaders({ authorization: `Bearer ${token}` }),
       cache: "no-store",
     });
     const result = await upstream.json();
