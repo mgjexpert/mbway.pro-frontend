@@ -20,7 +20,7 @@ export default function HomePage() {
       <header className="topbar">
         <Link className="brand" href="/"><span className="brand-mark">m</span> MBWAY.PRO</Link>
         <nav className="navlinks">
-          <a href="#plataforma">Plataforma</a>
+          <a href="#plataforma">Plataforma</a>\n          <a href="#planos">Planos</a>
           <a href="#processo">Como funciona</a>
           <Link href="/login">Entrar</Link>
           <Link className="btn btn-primary" href="/register">Criar conta <span>↗</span></Link>
