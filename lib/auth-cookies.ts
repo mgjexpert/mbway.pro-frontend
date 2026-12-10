@@ -33,3 +33,10 @@ export function backendUrl(): string {
   if (!value) throw new Error("MBWAY_BACKEND_URL is not configured.");
   return value.replace(/\/$/, "");
 }
+
+export function backendHeaders(init?: HeadersInit): Headers {
+  const headers = new Headers(init);
+  const bypass = process.env.MBWAY_API_PROTECTION_BYPASS;
+  if (bypass) headers.set("x-vercel-protection-bypass", bypass);
+  return headers;
+}
