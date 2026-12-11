@@ -52,7 +52,7 @@ export default function ReservationPage(){
     setSaving(true);setError("");setCheckout(null);setOrder(null);setLicense(null);
     try{
       const r=await fetch("/api/billing/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
-        tier_code:tier,payer_name:payerName,payer_document:payerDocument.replace(/\\D/g,"")
+        tier_code:tier,payer_name:payerName,payer_document:payerDocument.replace(/\D/g,"")
       })});
       const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Não foi possível criar o checkout PIX.");
       setCheckout(d.data as Checkout);
@@ -73,7 +73,7 @@ export default function ReservationPage(){
       {!checkout&&<>
         {loading?<p className="muted">A carregar planos…</p>:<div className="field"><label htmlFor="tier">Plano</label><select id="tier" value={tier} onChange={e=>setTier(e.target.value)}>{plans.map(p=><option key={p.code} value={p.code}>{p.name} — €{Number(p.current_price_eur).toFixed(2)}</option>)}</select></div>}
         <div className="field"><label htmlFor="payer-name">Nome do pagador</label><input id="payer-name" value={payerName} onChange={e=>setPayerName(e.target.value)} placeholder="Nome completo" autoComplete="name"/></div>
-        <div className="field"><label htmlFor="payer-document">CPF do pagador</label><input id="payer-document" inputMode="numeric" maxLength={14} value={payerDocument} onChange={e=>setPayerDocument(e.target.value.replace(/\\D/g,"").slice(0,11))} placeholder="11 dígitos" autoComplete="off"/></div>
+        <div className="field"><label htmlFor="payer-document">CPF do pagador</label><input id="payer-document" inputMode="numeric" maxLength={14} value={payerDocument} onChange={e=>setPayerDocument(e.target.value.replace(/\D/g,"").slice(0,11))} placeholder="11 dígitos" autoComplete="off"/></div>
         {selected&&<div style={{background:"#f5f8f5",borderRadius:14,padding:18,margin:"20px 0"}}>
           <div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}><span className="muted">Preço da licença</span><strong>€{Number(selected.current_price_eur).toFixed(2)}</strong></div>
           {Number(selected.discount_percent)>0&&<div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}><span className="muted">Preço original</span><span style={{textDecoration:"line-through"}}>€{Number(selected.original_price_eur).toFixed(2)}</span></div>}
