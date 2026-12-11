@@ -9,7 +9,7 @@ interface MerchantProfile {
   company_name?: string | null;
   status?: string;
   is_demo?: boolean;
-  tier_code?: string | null;
+  tier_code?: string | null;\n  processing_enabled?: boolean;
 }
 interface MeResponse {
   data?: { user?: { email?: string }; merchant?: MerchantProfile; access?: string };
@@ -53,11 +53,11 @@ export default function DashboardPage() {
     <aside className="sidebar">
       <Link className="brand" href="/"><span className="brand-mark">m</span> MBWAY.PRO</Link>
       <div className="side-link active">◫ &nbsp; Visão geral</div>
-      <div className="side-link">↗ &nbsp; Transações</div>
+      <Link className="side-link" href="/dashboard/payments">↗ &nbsp; Transações</Link>\n      <Link className="side-link" href="/dashboard/providers">⌘ &nbsp; Providers e API</Link>
       <Link className="side-link" href="/dashboard/reservations">▤ &nbsp; Reservas e planos</Link>
       <div className="side-link">⌘ &nbsp; Integração API</div>
       <Link className="side-link" href="/admin">⚙ &nbsp; Administração</Link>
-      <div className="sidebar-bottom">A tua conta está em modo de demonstração. As operações apresentadas são simuladas.</div>
+      <div className="sidebar-bottom">{demo ? "A tua conta está em modo DEMO. Os dados operacionais são ilustrativos." : "Licença permanente. Configura os teus providers para começares a processar."}</div>
     </aside>
     <section className="dash-main">
       <header className="dash-top">
@@ -65,7 +65,7 @@ export default function DashboardPage() {
         <div style={{display:"flex",alignItems:"center",gap:12}}>{demo && <span className="demo-pill">● DEMO</span>}<button className="btn btn-light" onClick={logout}>Sair</button></div>
       </header>
 
-      <div className="demo-banner"><span><strong>Modo DEMO ativo.</strong> Os valores e movimentos abaixo são dados de exemplo. Pagamentos reais, payouts e chaves de produção estão desativados.</span><span>DEMO</span></div>
+      <div className="demo-banner"><span><strong>{demo ? "Modo DEMO ativo." : "Licença comercial ativa."}</strong> {demo ? "Os dados abaixo são ilustrativos. Compra um plano para ativar a tua conta." : "A licença está ativa e a autorização de processamento foi concedida. A disponibilidade depende de um provider ligado."}</span><span>{demo ? "DEMO" : "ACTIVE"}</span></div>
 
       <div className="kpi-grid">
         <article className="kpi"><span>Volume processado</span><strong>€ 12.480,00</strong><small className="muted">Dados simulados</small></article>
