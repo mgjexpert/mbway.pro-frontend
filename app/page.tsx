@@ -4,13 +4,13 @@ import PricingSection from "./pricing-section";
 const features = [
   { number: "01", title: "Uma operação, uma visão", text: "Acompanha a atividade da tua conta e consulta a informação essencial num único espaço." },
   { number: "02", title: "Controlo sem ruído", text: "Estados claros, processos acompanhados e uma experiência pensada para o dia a dia do teu negócio." },
-  { number: "03", title: "Cresce ao teu ritmo", text: "Começa por explorar a plataforma. A ativação operacional acontece depois das verificações necessárias." },
+  { number: "03", title: "Cresce ao teu ritmo", text: "Compra uma licença permanente e ativa a tua conta automaticamente após a confirmação do pagamento." },
 ];
 const steps = [
   ["01", "Criar conta", "Regista a tua empresa e confirma o endereço de email."],
   ["02", "Conhecer a plataforma", "Explora o painel DEMO e percebe como funciona a operação."],
-  ["03", "Escolher um plano", "Seleciona a modalidade adequada e cria a tua reserva."],
-  ["04", "Revisão e ativação", "A equipa valida a informação e acompanha os próximos passos."],
+  ["03", "Comprar licença", "Escolhe o plano e paga uma única vez por PIX."],
+  ["04", "Ativação automática", "Após confirmação financeira, a licença e o acesso são ativados."],
 ];
 
 export default function HomePage() {
@@ -53,7 +53,7 @@ export default function HomePage() {
       <section className="section section-editorial" id="plataforma">
         <div className="section-heading">
           <div><span className="eyebrow">Uma plataforma, uma visão</span><h2>Menos dispersão.<br/><em>Mais direção.</em></h2></div>
-          <p>O essencial da tua operação, apresentado de forma simples. Acompanha a conta, compreende os estados e avança com confiança.</p>
+          <p>O essencial da tua operação, apresentado de forma simples. Compra uma licença permanente, acompanha a conta e liga os providers para processar pagamentos.</p>
         </div>
         <div className="feature-grid feature-editorial-grid">
           {features.map((feature) => <article className="feature-card feature-editorial" key={feature.number}>
@@ -67,7 +67,7 @@ export default function HomePage() {
       <section className="section process-section" id="processo">
         <div className="section-heading">
           <div><span className="eyebrow">Começa com confiança</span><h2>Do primeiro acesso<br/><em>à ativação.</em></h2></div>
-          <p>Conhece primeiro a plataforma. Cada etapa é acompanhada e a ativação só acontece depois das verificações necessárias.</p>
+          <p>Regista-te, escolhe o teu plano e recebe acesso permanente assim que o pagamento for confirmado.</p>
         </div>
         <div className="steps steps-editorial">
           {steps.map(([number, title, description]) => <article className="step" key={number}>

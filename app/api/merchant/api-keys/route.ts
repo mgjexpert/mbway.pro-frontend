@@ -1,0 +1,6 @@
+import { cookies } from "next/headers";
+import { NextRequest,NextResponse } from "next/server";
+import { backendHeaders,backendUrl } from "@/lib/auth-cookies";
+async function token(){return (await cookies()).get("mbway_access")?.value;}
+export async function GET(){const t=await token();if(!t)return NextResponse.json({error:{code:"UNAUTHENTICATED",message:"Inicia sessão."}},{status:401});try{const r=await fetch(`${backendUrl()}/api/merchant/api-keys`,{headers:backendHeaders({authorization:`Bearer ${t}`}),cache:"no-store"});return NextResponse.json(await r.json(),{status:r.status});}catch{return NextResponse.json({error:{code:"BACKEND_UNAVAILABLE",message:"API keys indisponíveis."}},{status:503});}}
+export async function POST(req:NextRequest){const t=await token();if(!t)return NextResponse.json({error:{code:"UNAUTHENTICATED",message:"Inicia sessão."}},{status:401});try{const payload=await req.json();const r=await fetch(`${backendUrl()}/api/merchant/api-keys`,{method:"POST",headers:backendHeaders({authorization:`Bearer ${t}`,"content-type":"application/json"}),body:JSON.stringify(payload),cache:"no-store"});return NextResponse.json(await r.json(),{status:r.status});}catch{return NextResponse.json({error:{code:"BACKEND_UNAVAILABLE",message:"Não foi possível criar a chave."}},{status:503});}}

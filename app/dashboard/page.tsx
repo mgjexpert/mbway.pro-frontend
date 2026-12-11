@@ -10,6 +10,7 @@ interface MerchantProfile {
   status?: string;
   is_demo?: boolean;
   tier_code?: string | null;
+  processing_enabled?: boolean;
 }
 interface MeResponse {
   data?: { user?: { email?: string }; merchant?: MerchantProfile; access?: string };
@@ -53,11 +54,13 @@ export default function DashboardPage() {
     <aside className="sidebar">
       <Link className="brand" href="/"><span className="brand-mark">m</span> MBWAY.PRO</Link>
       <div className="side-link active">◫ &nbsp; Visão geral</div>
-      <div className="side-link">↗ &nbsp; Transações</div>
+      <Link className="side-link" href="/dashboard/payments">↗ &nbsp; Transações</Link>
+      <Link className="side-link" href="/dashboard/providers">⌘ &nbsp; Providers</Link>
+      <Link className="side-link" href="/dashboard/api-keys">⚿ &nbsp; Chaves API</Link>
       <Link className="side-link" href="/dashboard/reservations">▤ &nbsp; Reservas e planos</Link>
       <div className="side-link">⌘ &nbsp; Integração API</div>
       <Link className="side-link" href="/admin">⚙ &nbsp; Administração</Link>
-      <div className="sidebar-bottom">A tua conta está em modo de demonstração. As operações apresentadas são simuladas.</div>
+      <div className="sidebar-bottom">{demo ? "A tua conta está em modo DEMO. Os dados operacionais são ilustrativos." : "Licença permanente. Configura os teus providers para começares a processar."}</div>
     </aside>
     <section className="dash-main">
       <header className="dash-top">
@@ -65,26 +68,27 @@ export default function DashboardPage() {
         <div style={{display:"flex",alignItems:"center",gap:12}}>{demo && <span className="demo-pill">● DEMO</span>}<button className="btn btn-light" onClick={logout}>Sair</button></div>
       </header>
 
-      <div className="demo-banner"><span><strong>Modo DEMO ativo.</strong> Os valores e movimentos abaixo são dados de exemplo. Pagamentos reais, payouts e chaves de produção estão desativados.</span><span>DEMO</span></div>
+      <div className="demo-banner"><span><strong>{demo ? "Modo DEMO ativo." : "Licença comercial ativa."}</strong> {demo ? "Os dados abaixo são ilustrativos. Compra um plano para ativar a tua conta." : "A licença está ativa e a autorização de processamento foi concedida. A disponibilidade depende de um provider ligado."}</span><span>{demo ? "DEMO" : "ACTIVE"}</span></div>
 
       <div className="kpi-grid">
-        <article className="kpi"><span>Volume processado</span><strong>€ 12.480,00</strong><small className="muted">Dados simulados</small></article>
-        <article className="kpi"><span>Transações</span><strong>184</strong><small className="muted">Dados simulados</small></article>
-        <article className="kpi"><span>Em processamento</span><strong>€ 640,00</strong><small className="muted">Dados simulados</small></article>
-        <article className="kpi"><span>Estado da conta</span><strong style={{fontSize:21,color:"#9a6a1c"}}>Demonstração</strong><small className="muted">Ainda não ativada</small></article>
+        <article className="kpi"><span>Estado da conta</span><strong style={{fontSize:21,color:demo?"#9a6a1c":"#176b50"}}>{demo?"DEMO":"Ativa"}</strong><small className="muted">{merchant?.status}</small></article>
+        <article className="kpi"><span>Plano contratado</span><strong style={{fontSize:21}}>{merchant?.tier_code||"—"}</strong><small className="muted">{demo?"Ainda não adquirido":"Licença permanente"}</small></article>
+        <article className="kpi"><span>Permissão de processamento</span><strong style={{fontSize:21}}>{merchant?.processing_enabled?"Autorizado":"Não ativo"}</strong><small className="muted">Após confirmação da licença</small></article>
+        <article className="kpi"><span>Providers</span><strong style={{fontSize:21}}>Configurar</strong><small className="muted">Stripe disponível no MVP</small></article>
       </div>
 
       <div className="dash-panel">
         <h2>Próximo passo</h2>
-        <p className="muted" style={{lineHeight:1.65}}>Explora o painel e completa os dados da tua empresa. Quando estiveres preparado, poderás escolher um plano, efetuar a reserva e iniciar a revisão operacional.</p>
-        <span className="demo-pill">Acesso de demonstração</span><div style={{marginTop:18}}><Link className="btn btn-primary" href="/dashboard/reservations">Escolher plano e criar reserva ↗</Link></div>
+        <p className="muted" style={{lineHeight:1.65}}>{demo ? "Escolhe um plano e conclui a compra única por PIX. Após a confirmação financeira, a licença e a autorização de processamento são ativadas automaticamente." : "A tua licença está ativa. Liga uma conta Stripe para começar a aceitar pagamentos através da API MBWAY.PRO."}</p>
+        <span className="demo-pill">{demo?"Compra única · Acesso permanente":"Licença ativa"}</span>
+        <div style={{marginTop:18,display:"flex",gap:10,flexWrap:"wrap"}}>
+          {demo?<Link className="btn btn-primary" href="/dashboard/reservations">Comprar licença ↗</Link>:<Link className="btn btn-primary" href="/dashboard/providers">Configurar provider ↗</Link>}
+          <Link className="btn btn-light" href="/dashboard/providers">Providers</Link>
+        </div>
       </div>
-
       <div className="dash-panel">
         <h2>Atividade recente</h2>
-        <p className="muted" style={{fontSize:13}}>Movimentos ilustrativos — não correspondem a pagamentos reais.</p>
-        <div style={{display:"grid",gridTemplateColumns:"1fr auto auto",gap:"14px 20px",padding:"16px 0",borderBottom:"1px solid #edf0ed",fontSize:13}}><span>Pagamento de demonstração #DEMO-1048</span><span className="muted">Concluído</span><strong>+ € 240,00</strong><span>Pagamento de demonstração #DEMO-1047</span><span className="muted">Pendente</span><strong>+ € 85,00</strong><span>Pagamento de demonstração #DEMO-1046</span><span className="muted">Concluído</span><strong>+ € 125,00</strong></div>
-      </div>
-    </section>
+        {demo?<p className="muted" style={{fontSize:13}}>Os movimentos de demonstração não representam transações reais.</p>:<p className="muted" style={{fontSize:13}}>As transações reais serão apresentadas aqui depois de ligares um provider e iniciares a primeira operação.</p>}
+      </div>    </section>
   </main>;
 }
