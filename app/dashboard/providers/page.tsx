@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 
 type Provider={id:string;provider_type:string;account_label:string;provider_account_id?:string;connection_status:string;capabilities?:{charges_enabled?:boolean;livemode?:boolean};created_at:string};
@@ -20,7 +20,7 @@ export default function ProvidersPage(){
     finally{setLoading(false);}
   },[]);
   useEffect(()=>{void load();},[load]);
-  async function connect(e:React.FormEvent){
+  async function connect(e:FormEvent){
     e.preventDefault();setSaving(true);setError("");setNotice("");
     try{
       const r=await fetch("/api/providers/stripe/connect",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({secret_key:secret,publishable_key:publishable,webhook_secret:webhook})});
