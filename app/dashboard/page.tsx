@@ -55,7 +55,8 @@ export default function DashboardPage() {
       <Link className="brand" href="/"><span className="brand-mark">m</span> MBWAY.PRO</Link>
       <div className="side-link active">◫ &nbsp; Visão geral</div>
       <Link className="side-link" href="/dashboard/payments">↗ &nbsp; Transações</Link>
-      <Link className="side-link" href="/dashboard/providers">⌘ &nbsp; Providers e API</Link>
+      <Link className="side-link" href="/dashboard/providers">⌘ &nbsp; Providers</Link>
+      <Link className="side-link" href="/dashboard/api-keys">⚿ &nbsp; Chaves API</Link>
       <Link className="side-link" href="/dashboard/reservations">▤ &nbsp; Reservas e planos</Link>
       <div className="side-link">⌘ &nbsp; Integração API</div>
       <Link className="side-link" href="/admin">⚙ &nbsp; Administração</Link>
