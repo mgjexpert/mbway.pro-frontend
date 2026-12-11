@@ -4,9 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 type Plan={code:string;name:string;description?:string;original_price_eur:number|string;current_price_eur:number|string;discount_percent:number|string};
-type Checkout={order_id:string;payment_id:string;status:string;amount_eur:number;amount_brl:number;fx_rate:number;pix:{copy_paste?:string|null;qr_code_base64?:string|null;qr_code_url?:string|null}};
-type OrderDetail={id:string;status:string;amount_brl:number|string;payment?:{status:string;pix_copy_paste?:string|null;pix_qr_code_base64?:string|null;pix_qr_code_url?:string|null}|null};
+type Checkout={order_id:string;payment_id:string;status:string;payment_status?:string;amount_eur:number;amount_brl:number;fx_rate:number;pix:{copy_paste?:string|null;qr_code_base64?:string|null;qr_code_url?:string|null}};
+type OrderDetail={id:string;status:string;final_amount_eur:number|string;fx_rate:number|string;amount_brl:number|string;payment?:{id:string;status:string;pix_copy_paste?:string|null;pix_qr_code_base64?:string|null;pix_qr_code_url?:string|null}|null};
 type CartItem={tier_code:string;quantity:number};
+const ATTEMPT_KEY="mbway-license-pending";
+const terminal=(status?:string)=>["PAID","CANCELLED","EXPIRED","REFUNDED"].includes(status||"");
 
 export default function ReservationPage(){
   const [plans,setPlans]=useState<Plan[]>([]);
@@ -27,6 +29,20 @@ export default function ReservationPage(){
   const total=selected.reduce((sum,item)=>sum+Math.round(Number(plans.find(p=>p.code===item.tier_code)?.current_price_eur||0)*100)*item.quantity,0)/100;
 
   useEffect(()=>{
+    try{
+      const saved=JSON.parse(sessionStorage.getItem(ATTEMPT_KEY)||"null") as {request_id:string;items:CartItem[]}|null;
+      if(saved&&/^[a-f0-9-]{36}$/i.test(saved.request_id)&&Array.isArray(saved.items)){
+        setRequestId(saved.request_id);
+        setQuantities(Object.fromEntries(saved.items.map(item=>[item.tier_code,item.quantity])));
+        void fetch("/api/billing/orders/"+encodeURIComponent(saved.request_id),{cache:"no-store"}).then(async r=>{
+          if(r.status===404)return;
+          const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Não foi possível retomar a encomenda.");
+          const o=d.data as OrderDetail;
+          setOrder(o);
+          setCheckout({order_id:o.id,payment_id:o.payment?.id||"",status:o.status,payment_status:o.payment?.status,amount_eur:Number(o.final_amount_eur),amount_brl:Number(o.amount_brl),fx_rate:Number(o.fx_rate),pix:{copy_paste:o.payment?.pix_copy_paste,qr_code_base64:o.payment?.pix_qr_code_base64,qr_code_url:o.payment?.pix_qr_code_url}});
+        }).catch(e=>setError(e instanceof Error?e.message:"Erro ao retomar."));
+      }
+    }catch{setError("Não foi possível recuperar a referência anterior.");}
     fetch("/api/plans",{cache:"no-store"}).then(async r=>{
       const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Não foi possível carregar os planos.");
       const items=Array.isArray(d.data?.plans)?d.data.plans:[];setPlans(items);
@@ -38,29 +54,45 @@ export default function ReservationPage(){
     try{
       const r=await fetch(`/api/billing/orders/${checkout.order_id}`,{cache:"no-store"});
       const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Não foi possível consultar o pagamento.");
-      setOrder(d.data as OrderDetail);
+      const o=d.data as OrderDetail;setOrder(o);
+      setCheckout(old=>old?{...old,status:o.status,payment_status:o.payment?.status,pix:{copy_paste:o.payment?.pix_copy_paste,qr_code_base64:o.payment?.pix_qr_code_base64,qr_code_url:o.payment?.pix_qr_code_url}}:old);
 
     }catch(e){setError(e instanceof Error?e.message:"Erro ao atualizar o estado do pagamento.");}
   },[checkout?.order_id]);
 
   useEffect(()=>{
-    if(!checkout?.order_id||order?.status==="PAID")return;
+    if(!checkout?.order_id||terminal(order?.status||checkout.status))return;
     const timer=window.setInterval(()=>{void refreshOrder();},7000);
     return()=>window.clearInterval(timer);
-  },[checkout?.order_id,order?.status,refreshOrder]);
+  },[checkout?.order_id,checkout?.status,order?.status,refreshOrder]);
 
   async function startCheckout(){
     if(inFlight.current||units<1||units>20)return;
     inFlight.current=true;setSaving(true);setError("");setCheckout(null);setOrder(null);
-    const id=requestId||crypto.randomUUID();setRequestId(id);
     try{
+      const id=requestId||crypto.randomUUID();setRequestId(id);
+      sessionStorage.setItem(ATTEMPT_KEY,JSON.stringify({request_id:id,items:selected}));
       const r=await fetch("/api/billing/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({
         request_id:id,items:selected,payer_name:payerName,payer_document:payerDocument.replace(/\D/g,"")
       })});
       const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Não foi possível criar o checkout PIX.");
       setCheckout(d.data as Checkout);
-    }catch(e){setError(e instanceof Error?e.message:"Erro inesperado.");}
+    }catch(e){setError((e instanceof Error?e.message:"Erro inesperado.")+" Retoma a mesma encomenda, sem criar uma nova cobrança.");}
     finally{inFlight.current=false;setSaving(false);}
+  }
+  async function reconcile(){
+    if(!checkout?.order_id||saving)return;
+    setSaving(true);setError("");
+    try{
+      const r=await fetch("/api/billing/orders/"+encodeURIComponent(checkout.order_id)+"/reconcile",{method:"POST"});
+      const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"Verificação indisponível.");
+      await refreshOrder();
+    }catch(e){setError(e instanceof Error?e.message:"Erro ao verificar.");}
+    finally{setSaving(false);}
+  }
+  function newPurchase(){
+    if(!terminal(order?.status||checkout?.status))return;
+    sessionStorage.removeItem(ATTEMPT_KEY);setRequestId("");setCheckout(null);setOrder(null);setQuantities({});setError("");
   }
   async function copyPix(){
     if(!checkout?.pix.copy_paste)return;
@@ -88,19 +120,22 @@ export default function ReservationPage(){
         <div className="demo-pill">Encomenda {checkout.order_id.slice(0,8).toUpperCase()}</div>
         <h2 style={{fontSize:24,margin:"18px 0 8px"}}>Paga com PIX</h2>
         <p className="muted">Valor: <strong>R$ {Number(checkout.amount_brl).toFixed(2)}</strong> · Referência EUR: €{Number(checkout.amount_eur).toFixed(2)}</p>
-        {checkout.pix.qr_code_base64&&<div style={{display:"flex",justifyContent:"center",padding:18}}><img src={checkout.pix.qr_code_base64} alt="QR Code PIX" style={{width:260,maxWidth:"100%",height:"auto",imageRendering:"pixelated"}}/></div>}
-        {!checkout.pix.qr_code_base64&&checkout.pix.qr_code_url&&<div style={{display:"flex",justifyContent:"center",padding:18}}><img src={checkout.pix.qr_code_url} alt="QR Code PIX" style={{width:260,maxWidth:"100%",height:"auto"}}/></div>}
-        {checkout.pix.copy_paste&&<div className="field"><label htmlFor="pix-copy">PIX copia e cola</label><textarea id="pix-copy" readOnly value={checkout.pix.copy_paste} rows={4} style={{width:"100%",padding:12,borderRadius:10,border:"1px solid var(--line)"}}/><button className="btn btn-light" style={{marginTop:8}} onClick={()=>void copyPix()}>{copied?"Copiado ✓":"Copiar código PIX"}</button></div>}
+        {!terminal(order?.status||checkout.status)&&checkout.pix.qr_code_base64&&<div style={{display:"flex",justifyContent:"center",padding:18}}><img src={checkout.pix.qr_code_base64} alt="QR Code PIX" style={{width:260,maxWidth:"100%",height:"auto",imageRendering:"pixelated"}}/></div>}
+        {!terminal(order?.status||checkout.status)&&!checkout.pix.qr_code_base64&&checkout.pix.qr_code_url&&<div style={{display:"flex",justifyContent:"center",padding:18}}><img src={checkout.pix.qr_code_url} alt="QR Code PIX" style={{width:260,maxWidth:"100%",height:"auto"}}/></div>}
+        {!terminal(order?.status||checkout.status)&&checkout.pix.copy_paste&&<div className="field"><label htmlFor="pix-copy">PIX copia e cola</label><textarea id="pix-copy" readOnly value={checkout.pix.copy_paste} rows={4} style={{width:"100%",padding:12,borderRadius:10,border:"1px solid var(--line)"}}/><button className="btn btn-light" style={{marginTop:8}} onClick={()=>void copyPix()}>{copied?"Copiado ✓":"Copiar código PIX"}</button></div>}
         <div className="dash-panel" style={{marginTop:18}}>
-          <strong>Estado do pagamento: {order?.payment?.status||"PENDING"}</strong>
+          <strong>Estado do pagamento: {order?.payment?.status||checkout.payment_status||"PENDING"}</strong>
           <p className="muted" style={{fontSize:13,marginTop:8}}>Esta página atualiza automaticamente. A ativação ocorre apenas depois da confirmação financeira independente.</p>
           <button className="btn btn-light" onClick={()=>void refreshOrder()}>Atualizar estado</button>
+          {!terminal(order?.status||checkout.status)&&<button className="btn btn-light" disabled={saving} onClick={()=>void reconcile()}>Verificar pagamento</button>}
+          {!terminal(order?.status||checkout.status)&&!checkout.pix.copy_paste&&!checkout.pix.qr_code_base64&&!checkout.pix.qr_code_url&&<p className="muted">Pagamento em verificação. Não cries outra cobrança.</p>}
         </div>
-        {order?.status==="PAID"&&<div className="form-success" style={{marginTop:18}}>
+        {(order?.status||checkout.status)==="PAID"&&<div className="form-success" style={{marginTop:18}}>
           <strong>Pagamento confirmado. Conta ativada.</strong>
           <p>Consulta todas as licenças adquiridas no painel.</p>
           <Link className="btn btn-primary" href="/dashboard/licenses">As minhas licenças ↗</Link>
         </div>}
+        {terminal(order?.status||checkout.status)&&<button className="btn btn-light" onClick={newPurchase}>Nova compra</button>}
         {error&&<div className="form-error" style={{marginTop:12}}>{error}</div>}
       </div>}
     </div>
