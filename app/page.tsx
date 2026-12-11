@@ -9,8 +9,8 @@ const features = [
 const steps = [
   ["01", "Criar conta", "Regista a tua empresa e confirma o endereço de email."],
   ["02", "Conhecer a plataforma", "Explora o painel DEMO e percebe como funciona a operação."],
-  ["03", "Escolher um plano", "Seleciona a modalidade adequada e cria a tua reserva."],
-  ["04", "Revisão e ativação", "A equipa valida a informação e acompanha os próximos passos."],
+  ["03", "Comprar licença", "Escolhe o plano e paga uma única vez por PIX."],
+  ["04", "Ativação automática", "Após confirmação financeira, a licença e o acesso são ativados."],
 ];
 
 export default function HomePage() {
