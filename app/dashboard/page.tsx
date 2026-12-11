@@ -55,12 +55,11 @@ export default function DashboardPage() {
       <Link className="brand" href="/"><span className="brand-mark">m</span> MBWAY.PRO</Link>
       <div className="side-link active">◫ &nbsp; Visão geral</div>
       <Link className="side-link" href="/dashboard/payments">↗ &nbsp; Transações</Link>
-      <Link className="side-link" href="/dashboard/providers">⌘ &nbsp; Providers</Link>
+      <Link className="side-link" href="/dashboard/licenses">▤ &nbsp; As minhas licenças</Link>
       <Link className="side-link" href="/dashboard/api-keys">⚿ &nbsp; Chaves API</Link>
       <Link className="side-link" href="/dashboard/reservations">▤ &nbsp; Reservas e planos</Link>
       <div className="side-link">⌘ &nbsp; Integração API</div>
-      <Link className="side-link" href="/admin">⚙ &nbsp; Administração</Link>
-      <div className="sidebar-bottom">{demo ? "A tua conta está em modo DEMO. Os dados operacionais são ilustrativos." : "Licença permanente. Configura os teus providers para começares a processar."}</div>
+      <div className="sidebar-bottom">{demo ? "A tua conta está em modo DEMO. Os dados operacionais são ilustrativos." : "Consulta as tuas licenças e o estado de ativação."}</div>
     </aside>
     <section className="dash-main">
       <header className="dash-top">
@@ -68,27 +67,27 @@ export default function DashboardPage() {
         <div style={{display:"flex",alignItems:"center",gap:12}}>{demo && <span className="demo-pill">● DEMO</span>}<button className="btn btn-light" onClick={logout}>Sair</button></div>
       </header>
 
-      <div className="demo-banner"><span><strong>{demo ? "Modo DEMO ativo." : "Licença comercial ativa."}</strong> {demo ? "Os dados abaixo são ilustrativos. Compra um plano para ativar a tua conta." : "A licença está ativa e a autorização de processamento foi concedida. A disponibilidade depende de um provider ligado."}</span><span>{demo ? "DEMO" : "ACTIVE"}</span></div>
+      <div className="demo-banner"><span><strong>{demo ? "Modo DEMO ativo." : "Licença comercial ativa."}</strong> {demo ? "Os dados abaixo são ilustrativos. Compra um plano para ativar a tua conta." : "Consulta o estado das tuas licenças. O processamento de clientes finais ainda não está disponível."}</span><span>{demo ? "DEMO" : "ACTIVE"}</span></div>
 
       <div className="kpi-grid">
         <article className="kpi"><span>Estado da conta</span><strong style={{fontSize:21,color:demo?"#9a6a1c":"#176b50"}}>{demo?"DEMO":"Ativa"}</strong><small className="muted">{merchant?.status}</small></article>
-        <article className="kpi"><span>Plano contratado</span><strong style={{fontSize:21}}>{merchant?.tier_code||"—"}</strong><small className="muted">{demo?"Ainda não adquirido":"Licença permanente"}</small></article>
-        <article className="kpi"><span>Permissão de processamento</span><strong style={{fontSize:21}}>{merchant?.processing_enabled?"Autorizado":"Não ativo"}</strong><small className="muted">Após confirmação da licença</small></article>
-        <article className="kpi"><span>Providers</span><strong style={{fontSize:21}}>Configurar</strong><small className="muted">Stripe disponível no MVP</small></article>
+        <article className="kpi"><span>Licenças</span><strong style={{fontSize:21}}>Consultar</strong><small className="muted">Gerir licenças adquiridas</small></article>
+        <article className="kpi"><span>Processamento</span><strong style={{fontSize:21}}>Indisponível</strong><small className="muted">Fase de licenciamento</small></article>
+        <article className="kpi"><span>Chaves API</span><strong style={{fontSize:21}}>Em preparação</strong><small className="muted">Uma chave por licença</small></article>
       </div>
 
       <div className="dash-panel">
         <h2>Próximo passo</h2>
-        <p className="muted" style={{lineHeight:1.65}}>{demo ? "Escolhe um plano e conclui a compra única por PIX. Após a confirmação financeira, a licença e a autorização de processamento são ativadas automaticamente." : "A tua licença está ativa. Liga uma conta Stripe para começar a aceitar pagamentos através da API MBWAY.PRO."}</p>
+        <p className="muted" style={{lineHeight:1.65}}>{demo ? "Escolhe um plano e conclui a compra única por PIX. Após confirmação financeira, a licença pode ser ativada." : "Consulta as tuas licenças ou adquire outra rota. A integração de pagamentos será disponibilizada após validação."}</p>
         <span className="demo-pill">{demo?"Compra única · Acesso permanente":"Licença ativa"}</span>
         <div style={{marginTop:18,display:"flex",gap:10,flexWrap:"wrap"}}>
-          {demo?<Link className="btn btn-primary" href="/dashboard/reservations">Comprar licença ↗</Link>:<Link className="btn btn-primary" href="/dashboard/providers">Configurar provider ↗</Link>}
-          <Link className="btn btn-light" href="/dashboard/providers">Providers</Link>
+          <Link className="btn btn-primary" href="/dashboard/reservations">Comprar licença ↗</Link>
+          <Link className="btn btn-light" href="/dashboard/licenses">As minhas licenças</Link>
         </div>
       </div>
       <div className="dash-panel">
         <h2>Atividade recente</h2>
-        {demo?<p className="muted" style={{fontSize:13}}>Os movimentos de demonstração não representam transações reais.</p>:<p className="muted" style={{fontSize:13}}>As transações reais serão apresentadas aqui depois de ligares um provider e iniciares a primeira operação.</p>}
+        {demo?<p className="muted" style={{fontSize:13}}>Os movimentos de demonstração não representam transações reais.</p>:<p className="muted" style={{fontSize:13}}>O histórico de transações estará disponível quando o processamento de pagamentos for ativado.</p>}
       </div>    </section>
   </main>;
 }
