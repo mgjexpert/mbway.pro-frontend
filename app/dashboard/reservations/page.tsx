@@ -69,7 +69,7 @@ export default function ReservationPage(){
     <div style={{maxWidth:720,margin:"36px auto",background:"white",border:"1px solid var(--line)",borderRadius:22,padding:30}}>
       <span className="eyebrow">Licença MBWAY.PRO</span>
       <h1 style={{fontSize:34,margin:"12px 0"}}>Compra única. Acesso permanente.</h1>
-      <p className="muted" style={{lineHeight:1.65}}>Escolhe o plano da tua conta. O pagamento é realizado por PIX em reais. Após confirmação financeira pela MisticPay, a licença é emitida e a conta é ativada automaticamente.</p>
+      <p className="muted" style={{lineHeight:1.65}}>Escolhe o plano da tua conta. O pagamento é realizado por PIX em reais. Após confirmação financeira pela plataforma, a licença é emitida e a conta é ativada automaticamente.</p>
       {!checkout&&<>
         {loading?<p className="muted">A carregar planos…</p>:<div className="field"><label htmlFor="tier">Plano</label><select id="tier" value={tier} onChange={e=>setTier(e.target.value)}>{plans.map(p=><option key={p.code} value={p.code}>{p.name} — €{Number(p.current_price_eur).toFixed(2)}</option>)}</select></div>}
         <div className="field"><label htmlFor="payer-name">Nome do pagador</label><input id="payer-name" value={payerName} onChange={e=>setPayerName(e.target.value)} placeholder="Nome completo" autoComplete="name"/></div>
@@ -91,13 +91,13 @@ export default function ReservationPage(){
         {checkout.pix.copy_paste&&<div className="field"><label htmlFor="pix-copy">PIX copia e cola</label><textarea id="pix-copy" readOnly value={checkout.pix.copy_paste} rows={4} style={{width:"100%",padding:12,borderRadius:10,border:"1px solid var(--line)"}}/><button className="btn btn-light" style={{marginTop:8}} onClick={()=>void copyPix()}>{copied?"Copiado ✓":"Copiar código PIX"}</button></div>}
         <div className="dash-panel" style={{marginTop:18}}>
           <strong>Estado do pagamento: {order?.payment?.status||"PENDING"}</strong>
-          <p className="muted" style={{fontSize:13,marginTop:8}}>Esta página atualiza automaticamente. A ativação ocorre apenas depois da consulta de confirmação à MisticPay.</p>
+          <p className="muted" style={{fontSize:13,marginTop:8}}>Esta página atualiza automaticamente. A ativação ocorre apenas depois da consulta de confirmação ao serviço de pagamentos.</p>
           <button className="btn btn-light" onClick={()=>void refreshOrder()}>Atualizar estado</button>
         </div>
         {order?.status==="PAID"&&<div className="form-success" style={{marginTop:18}}>
           <strong>Pagamento confirmado. Conta ativada.</strong>
           {license&&<p>Licença permanente: <strong>{license.public_code}</strong> · {license.tier_code}</p>}
-          <p>Já podes aceder ao painel e configurar os teus providers.</p>
+          <p>Consulta no painel as licenças e funcionalidades disponibilizadas à tua conta.</p>
           <Link className="btn btn-primary" href="/dashboard">Abrir dashboard ↗</Link>
         </div>}
         {error&&<div className="form-error" style={{marginTop:12}}>{error}</div>}
