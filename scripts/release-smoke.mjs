@@ -29,12 +29,20 @@ const checks = [
 
 async function verify([label, origin, path, status, inspect]) {
   const response = await fetch(new URL(path, origin), {
-    redirect: "error",
+    redirect: "manual",
     cache: "no-store",
     signal: AbortSignal.timeout(10000),
     headers: { accept: path.startsWith("/api/") || path.startsWith("/health/") ? "application/json" : "text/html" },
   });
-  assert.equal(response.status, status, `${label}: HTTP ${response.status}, esperado ${status}.`);
+  const deploymentError = response.headers.get("x-vercel-error");
+  const redirect = response.headers.get("location");
+  const destination = redirect ? new URL(redirect, origin).hostname : null;
+  const metadata = [deploymentError, destination && `redireciona para ${destination}`]
+    .filter(Boolean).join(", ");
+  if (response.status !== status) {
+    await response.body?.cancel();
+    throw new Error(`HTTP ${response.status}, esperado ${status}${metadata ? ` (${metadata})` : ""}.`);
+  }
   if (inspect) await inspect(response);
   else await response.body?.cancel();
   return `${label}: HTTP ${status}`;
@@ -52,12 +60,34 @@ for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     if (result.status === "fulfilled") console.log(result.value);
     else {
       const message = `${checks[index][0]}: ${result.reason.message}`;
-      const upstreamCause = result.reason.cause?.code;
+      const upstreamCause = result.reason.cause?.code ?? result.reason.cause?.message;
       const detail = upstreamCause ? `${message} (${upstreamCause})` : message;
       const prefix = process.env.GITHUB_ACTIONS && attempt === maxAttempts ? "::error::" : "";
       console.error(prefix + detail.replaceAll("%", "%25").replaceAll("\n", "%0A").replaceAll("\r", "%0D"));
     }
   }
-  if (attempt === maxAttempts) process.exitCode = 1;
+  if (attempt === maxAttempts) {
+    if (!isProductionRelease) {
+      for (const [origin, paths] of [
+        ["https://mbway-pro-git-feat-final-release-001-mgj-expert.vercel.app", ["/login"]],
+        ["https://mbway-pro-api-git-feat-phase1-license-engine-mgj-expert.vercel.app", ["/api/health/live", "/health/live"]],
+        [api, ["/api/health/live"]],
+      ]) {
+        for (const path of paths) {
+          try {
+            const response = await fetch(new URL(path, origin), {
+              redirect: "manual", signal: AbortSignal.timeout(5000),
+            });
+            const error = response.headers.get("x-vercel-error");
+            console.log(`::notice::${new URL(origin).hostname}${path} HTTP ${response.status}${error ? ` (${error})` : ""}`);
+            await response.body?.cancel();
+          } catch (error) {
+            console.log(`::notice::${new URL(origin).hostname}${path}: ${error.cause?.code ?? error.message}`);
+          }
+        }
+      }
+    }
+    process.exitCode = 1;
+  }
   else await new Promise(resolve => setTimeout(resolve, 15000));
 }
