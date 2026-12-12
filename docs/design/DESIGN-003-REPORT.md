@@ -4,7 +4,7 @@
 
 ## Implementado
 
-- Marca de fita M em SVG, assinatura MBWAY.PRO e onze variantes/recursos, incluindo símbolo, ícone e animação.
+- Marca de fita M em SVG, assinatura MBWAY.PRO e dez variantes/recursos, incluindo símbolo, ícone e animação.
 - Tokens navy/emerald/turquoise/ivory, Inter Tight local com OFL, controlos acessíveis e componentes partilhados.
 - Login/registo com globo abstrato, malha viva, placa translúcida e luz controlada. Decoração sazonal discreta ligada à configuração existente; pausa e reduced motion.
 - Registo Conta → Empresa → Confirmação, validação, visibilidade da password, preservação de campos ao voltar, resposta de confirmação de email e payload original.
