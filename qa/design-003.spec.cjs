@@ -19,7 +19,7 @@ async function mock(page, status = "DEMO", licenseFail = false) {
           merchant: {
             display_name: "Empresa, Lda.",
             status,
-            is_demo: status === "DEMO",
+            is_demo: status === "DEMO" || status === "PAID_PENDING_REVIEW",
             processing_enabled: status === "ACTIVE",
           },
         },
@@ -84,7 +84,13 @@ for (const [name, viewport] of Object.entries(sizes))
     ).toEqual([]);
     expect(errors).toEqual([]);
   });
-for (const status of ["PAID_PENDING_REVIEW", "ACTIVE", "SUSPENDED"])
+for (const status of [
+  "PENDING_ONBOARDING",
+  "RESERVATION_PENDING",
+  "PAID_PENDING_REVIEW",
+  "ACTIVE",
+  "SUSPENDED",
+])
   test(`real account isolation: ${status}`, async ({ page }) => {
     await mock(page, status);
     await page.goto("/dashboard");
@@ -101,12 +107,22 @@ for (const status of ["PAID_PENDING_REVIEW", "ACTIVE", "SUSPENDED"])
     if (status === "ACTIVE") {
       await expect(page.getByText("QA-LIC-001").first()).toBeVisible();
       await expect(page.locator(".metric-grid:visible")).toContainText(
-        "Autorizado",
+        "Indisponível",
       );
     } else {
       await expect(page.locator(".metric-grid:visible")).toContainText(
         "Indisponível",
       );
+      if (status === "PAID_PENDING_REVIEW") {
+        await expect(page.locator(".account-notice")).toContainText(
+          "Em validação",
+        );
+      }
+      if (status === "RESERVATION_PENDING") {
+        await expect(page.locator(".account-notice")).toContainText(
+          "Pagamento pendente",
+        );
+      }
       await expect(page.locator(".metric-grid:visible")).not.toContainText(
         "Autorizado",
       );
