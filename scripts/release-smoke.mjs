@@ -28,12 +28,26 @@ const checks = [
 ];
 
 async function verify([label, origin, path, status, inspect]) {
-  const response = await fetch(new URL(path, origin), {
+  const options = {
     redirect: "manual",
     cache: "no-store",
     signal: AbortSignal.timeout(10000),
     headers: { accept: path.startsWith("/api/") || path.startsWith("/health/") ? "application/json" : "text/html" },
-  });
+  };
+  let response = await fetch(new URL(path, origin), options);
+  const location = response.headers.get("location");
+  if (origin === site && [301, 302, 307, 308].includes(response.status) && location) {
+    const target = new URL(location, origin);
+    if (target.origin === "https://app.mbway.pro" && target.pathname === path && !target.search) {
+      await response.body?.cancel();
+      try {
+        response = await fetch(target, options);
+      } catch (error) {
+        throw new Error(`app.mbway.pro: ${error.cause?.code ?? error.message}`, { cause: error });
+      }
+      console.log(`${label}: redirecionamento confirmado para app.mbway.pro`);
+    }
+  }
   const deploymentError = response.headers.get("x-vercel-error");
   const redirect = response.headers.get("location");
   const destination = redirect ? new URL(redirect, origin).hostname : null;
