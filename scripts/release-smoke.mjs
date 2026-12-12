@@ -4,13 +4,13 @@ const site = "https://mbway.pro";
 const api = "https://api.mbway.pro";
 const isProductionRelease = process.env.GITHUB_EVENT_NAME === "push";
 const checks = [
-  ["Landing", site, "/", 200, async r => assert.match(await r.text(), /MBWAY\.PRO/i)],
+  ["Landing", site, "/", 200, async r => assert.ok(/MBWAY\.PRO/i.test(await r.text()), "Marca ausente.")],
   ["Login", site, "/login", 200, async r => {
     const html = await r.text();
-    assert.match(html, /<form/);
-    if (isProductionRelease) assert.match(html, /premium-auth/);
+    assert.ok(html.includes("<form"), "Formulário ausente.");
+    if (isProductionRelease) assert.ok(html.includes("premium-auth"), "Versão DESIGN-003 ainda não servida.");
   }],
-  ["Registo", site, "/register", 200, async r => assert.match(await r.text(), /<form/)],
+  ["Registo", site, "/register", 200, async r => assert.ok((await r.text()).includes("<form"), "Formulário ausente.")],
   ["Catálogo no site", site, "/api/plans", 200, async r => {
     assert.ok((await r.json()).data.plans.length > 0, "O site não recebeu planos.");
   }],
@@ -50,7 +50,13 @@ for (let attempt = 1; attempt <= maxAttempts; attempt++) {
   }
   for (const [index, result] of results.entries()) {
     if (result.status === "fulfilled") console.log(result.value);
-    else console.error(`${checks[index][0]}: ${result.reason.message}`);
+    else {
+      const message = `${checks[index][0]}: ${result.reason.message}`;
+      const upstreamCause = result.reason.cause?.code;
+      const detail = upstreamCause ? `${message} (${upstreamCause})` : message;
+      const prefix = process.env.GITHUB_ACTIONS && attempt === maxAttempts ? "::error::" : "";
+      console.error(prefix + detail.replaceAll("%", "%25").replaceAll("\n", "%0A").replaceAll("\r", "%0D"));
+    }
   }
   if (attempt === maxAttempts) process.exitCode = 1;
   else await new Promise(resolve => setTimeout(resolve, 15000));

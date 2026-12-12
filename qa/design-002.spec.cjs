@@ -232,7 +232,7 @@ test("DEMO and pending merchants preserve server states", async ({ page }) => {
     await page.unroute("**/api/me");
   }
 });
-test("checkout pending state never presents activation; contract unchanged", async ({
+test("checkout shows PIX while pending and hides it after confirmed payment", async ({
   page,
 }) => {
   await page.route("**/api/plans", (route) =>
@@ -271,13 +271,14 @@ test("checkout pending state never presents activation; contract unchanged", asy
       },
     });
   });
+  let orderStatus = "PENDING";
   await page.route("**/api/billing/orders/qa-order", (route) =>
     route.fulfill({
       json: {
         data: {
           id: "qa-order",
-          status: "PENDING",
-          payment: { status: "PENDING" },
+          status: orderStatus,
+          payment: { status: orderStatus === "PAID" ? "CONFIRMED" : "PENDING" },
         },
       },
     }),
@@ -291,13 +292,19 @@ test("checkout pending state never presents activation; contract unchanged", asy
   await expect(page.getByText("Estado do pagamento: PENDING")).toBeVisible();
   await page.getByRole("button", { name: "Atualizar estado" }).click();
   await expect(
-    page.getByText("Pagamento confirmado. Conta ativada."),
+    page.getByText("Pagamento confirmado.", { exact: true }),
   ).toHaveCount(0);
   await expect(page.getByText(/MisticPay/)).toHaveCount(0);
   await page.screenshot({
     path: `${out}/checkout-pending.png`,
     fullPage: true,
   });
+  await expect(page.getByLabel("PIX copia e cola")).toBeVisible();
+  orderStatus = "PAID";
+  await page.getByRole("button", { name: "Atualizar estado" }).click();
+  await expect(page.getByText("Pagamento confirmado.", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("PIX copia e cola")).toHaveCount(0);
+  await expect(page.getByText(/Conta ativada/)).toHaveCount(0);
 });
 test("new information surfaces and admin denied state remain honest", async ({
   page,
