@@ -4,7 +4,7 @@ Data: 11 de dezembro de 2026. Branch: `feat/mbpro-visual-experience`. Base inspe
 
 ## Resultado e limites da entrega
 
-A proposta visual está implementada para revisão local. **A missão ainda não está concluída na íntegra**: faltam importar os binários dos logótipos autorizados, comparar automaticamente com o ficheiro original da maquete e produzir o preview Vercel autenticado. Não foi publicado em produção.
+A proposta visual está implementada para revisão local. **A missão ainda não está concluída na íntegra**: falta comparar automaticamente com o ficheiro original da maquete e produzir o preview Vercel autenticado. Os dez logótipos foram entretanto recebidos em ZIP e integrados. Não foi publicado em produção.
 
 A imagem visível na conversa foi usada para reproduzir a hierarquia: header branco com lockup, hero mint em duas colunas, destaque verde, dashboard inclinado, malha luminosa, sazonalidade Christmas, Copilot, faixa de métodos, onboarding e princípios institucionais. Foi feita revisão visual das capturas reais desktop e mobile e uma segunda passagem para compactar a composição desktop.
 
@@ -15,7 +15,7 @@ A imagem visível na conversa foi usada para reproduzir a hierarquia: header bra
 | Dashboard do hero | Layout composto de licenças, passe de licenciamento, onboarding e barras SVG/CSS. Marcado DEMO; sem reproduzir saldo, IBAN ou cartão bancário inventados da imagem. |
 | Decoração sazonal | Ramo, presente, laço e pontos originais em SVG/CSS. Simplificados em relação à arte fotorrealista da referência. |
 | Texto e promessas | Adaptados às restrições da missão: sem licenças “oficiais”, PCI DSS, garantias de disponibilidade ou métodos comerciais não confirmados. |
-| Marcas de pagamento | Área informativa provisória. Ficheiros fornecidos não acessíveis no disco; não se redesenharam marcas. Esta diferença impede aprovação de fidelidade final. |
+| Marcas de pagamento | Dez logótipos originais fornecidos em ZIP, sem alterações nos bytes, numa faixa responsiva. Disponibilidade comercial continua sujeita a homologação. |
 | Responsividade | Capturas reais 1920×1080, 1440×900, 1280×720, tablet 768×1024 e mobile 390×844. Sem overflow horizontal da landing. |
 | Diff com maquete | Não executado: falta o ficheiro binário original. Não foi inventada uma percentagem de fidelidade. As imagens atuais não foram aprovadas como baseline. |
 
@@ -37,6 +37,13 @@ A imagem visível na conversa foi usada para reproduzir a hierarquia: header bra
 
 As duas primeiras tentativas de QA não são validações finais: uma atingiu o servidor antigo em cache; outra expôs um seletor ambíguo entre o alerta do formulário e o anunciador Next.js. O servidor foi reiniciado com o build correto e o seletor passou a localizar o alerta do formulário. O relatório consolidado usa a execução atual.
 
+## Atualização — recursos de pagamento recebidos
+
+- Os dez ficheiros do ZIP foram copiados sem recodificação; comparação binária e SHA-256 confirmam 10/10 idênticos aos originais.
+- A suite de 12 testes foi reexecutada após integração. Nas cinco resoluções, confirma as dez imagens carregadas, ordem MB WAY/Multibanco, proporção intrínseca, object-fit:contain, ausência de filtros e mensagem de homologação.
+- Novas capturas `payment-rail-desktop1920.png`, `payment-rail-desktop1440.png`, `payment-rail-desktop1280.png`, `payment-rail-tablet.png` e `payment-rail-mobile.png`. As capturas anteriores à importação ficam em `before-payment-assets/` para comparação de progresso; não são a maquete aprovada.
+- Revisão visual das faixas desktop e mobile concluída. O ZIP não contém a maquete; o diff quantitativo com a referência e o preview Vercel continuam pendentes.
+
 ## Evidências no ambiente
 
 Diretório: `/workspace/mbway-visual-tools/design-002/`.
@@ -56,4 +63,4 @@ Backend financeiro, Supabase migrations, secrets, APIs, sessão e lógica de ati
 
 Acesso Vercel não está disponível nesta sessão: plugin ausente, CLI não previamente instalada, nenhum binding VERCEL_TOKEN/NOW_TOKEN nem projeto local autenticado detetado. Não se pediu nem imprimiu um token, e não se tentou publicar. O destino indicado pela missão foi registado, mas não se alegou que existe um preview novo. É necessário disponibilizar a integração Vercel autenticada para executar o deployment de preview da branch; produção continua bloqueada até aprovação visual e funcional explícita.
 
-Os recursos visuais anexados estão visíveis no chat, mas os seus bytes/IDs de download não foram disponibilizados à máquina. Foi solicitado um URL de download dos originais. Quando disponível: importar sem alterar cores/proporções, guardar proveniência, completar a faixa de marcas com estado de homologação, alinhar o viewport da maquete e executar diff real; só depois propor aprovação de fidelidade final.
+O ZIP Asset_MeiosDePagamento.zip resolveu o acesso aos dez logótipos: importados com bytes preservados, dimensões e hashes documentados em public/brands/payments/manifest.json. A maquete não está no ZIP e continua necessária para alinhar o viewport de referência e executar o diff real. A aprovação de fidelidade final permanece pendente.

@@ -1,22 +1,26 @@
 # Inventário — marcas de pagamento
 
-A missão DESIGN-002 declara como autorizadas as imagens fornecidas pelo utilizador em 11/12/2026. Os anexos estão visíveis na conversa, mas os seus bytes não foram expostos como ficheiros ou IDs de download neste ambiente. Apenas o texto colado pôde ser descarregado. Não foram redesenhados, substituídos por marcas de packs ou obtidos de terceiros.
+Os dez recursos foram importados do ZIP `Asset_MeiosDePagamento.zip` fornecido pelo utilizador na continuação da missão DESIGN-002. A missão declara autorização para utilizar os logótipos fornecidos. Nenhum recurso foi obtido de terceiros, redesenhado, recomprimido, recortado, filtrado ou recolorido.
 
-| Marca | Ficheiro fornecido | Estado de importação |
-| --- | --- | --- |
-| MB WAY | mb-way.webp | Pendente do ficheiro original |
-| MULTIBANCO | multibanco.webp | Pendente do ficheiro original |
-| Bizum | bizum.webp | Pendente do ficheiro original |
-| BLIK | blik.webp | Pendente do ficheiro original |
-| PIX | 500px-Pix_(Brazil)_logo.svg.png | Pendente do ficheiro original |
-| USDT | images.png | Pendente do ficheiro original |
-| American Express | amex.webp | Pendente do ficheiro original |
-| Bancontact | bancontact.webp | Pendente do ficheiro original |
-| Mastercard | mastercard.webp | Pendente do ficheiro original |
-| Visa | visa.webp | Pendente do ficheiro original |
+Os bytes originais foram preservados. Apenas os nomes de PIX e USDT foram normalizados para caminhos descritivos. `manifest.json` regista nome original, caminho, dimensões, tamanho e SHA-256. A soma dos ficheiros é 43 775 bytes; não há transformação Vercel Image Optimization.
 
-Maquete: `ChatGPT Image Dec 11, 2026, 08_31_34 PM-1.png`, aprovada pelo fundador segundo a missão. Pendente de ficheiro no disco para comparação automatizada.
+| Marca | Ficheiro original | Caminho local | Dimensões |
+| --- | --- | --- | --- |
+| MB WAY | mb-way.webp | mb-way.webp | 128 × 62 |
+| Multibanco | multibanco.webp | multibanco.webp | 96 × 113 |
+| Bizum | bizum.webp | bizum.webp | 256 × 76 |
+| BLIK | blik.webp | blik.webp | 96 × 50 |
+| PIX | 500px-Pix_(Brazil)_logo.svg.png | pix.png | 500 × 178 |
+| USDT | images.png | usdt.png | 447 × 447 |
+| American Express | amex.webp | amex.webp | 96 × 96 |
+| Bancontact | bancontact.webp | bancontact.webp | 96 × 72 |
+| Mastercard | mastercard.webp | mastercard.webp | 96 × 62 |
+| Visa | visa.webp | visa.webp | 248 × 89 |
 
-Ao importar, preservar bytes, proporções, cores e margens; utilizar `object-fit:contain`, nunca filtros, crop ou recoloração. Manter MB WAY antes de MULTIBANCO. Não interpretar autorização de uso visual como prova de homologação comercial. A aplicação deve distinguir aquisição de licenças de processamento dos clientes; os métodos reais do checkout continuam dependentes do backend. Não mostrar a faixa como “métodos suportados” sem confirmação operacional.
+## Apresentação e disponibilidade
 
-A área provisória é texto informativo com estado de homologação, não uma imitação tipográfica dos logótipos. Trocar pela faixa de recursos originais após receção dos ficheiros.
+`components/payment-brand-rail.tsx` usa imagens estáticas com dimensões intrínsecas e `object-fit: contain`. A ordem preserva MB WAY antes de Multibanco. As dez marcas ficam numa linha desktop e numa grelha de cinco colunas em tablet/mobile. O símbolo USDT fornecido é acompanhado de um rótulo textual da moeda, separado da imagem.
+
+Autorização visual não estabelece homologação comercial. A faixa não afirma que todas as marcas estão disponíveis: distingue aquisição de licenças pelo checkout de processamento de clientes ainda indisponível e indica homologação pendente. Os meios efetivamente disponíveis continuam determinados pelo backend. Não foram alterados os handlers ou o motor financeiro.
+
+A maquete `ChatGPT Image Dec 11, 2026, 08_31_34 PM-1.png` não está incluída neste ZIP. Continua pendente o ficheiro original para comparação automatizada de fidelidade.

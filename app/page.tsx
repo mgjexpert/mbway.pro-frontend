@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PricingSection from "./pricing-section";
+import { PaymentBrandRail } from "@/components/payment-brand-rail";
 import { SiteHeader } from "@/components/site-header";
 import { LivingGrid } from "@/components/living-grid";
 import { SeasonalDecor } from "@/components/seasonal-decor";
@@ -142,17 +143,7 @@ export default function HomePage() {
               Licenças: consulta os meios no checkout. Processamento de
               clientes: ainda indisponível nesta fase.
             </p>
-            <div className="payment-assets-pending">
-              <Icon name="layers" size={24} />
-              <div>
-                <strong>Meios de pagamento</strong>
-                <p>
-                  MB WAY · Multibanco · Bizum · BLIK · PIX · USDT · American
-                  Express · Bancontact · Mastercard · Visa
-                </p>
-              </div>
-              <span>Disponibilidade sujeita a homologação</span>
-            </div>
+            <PaymentBrandRail />
           </section>
           <section
             className="onboarding-strip"

@@ -1,0 +1,82 @@
+[
+  {
+    "original": "500px-Pix_(Brazil)_logo.svg.png",
+    "file": "pix.png",
+    "width": 500,
+    "height": 178,
+    "bytes": 15308,
+    "sha256": "4b8fecf08f50aa3f52592b023a24fc533701b4cbe5c9dd316eea3b61fb095698"
+  },
+  {
+    "original": "images.png",
+    "file": "usdt.png",
+    "width": 447,
+    "height": 447,
+    "bytes": 7483,
+    "sha256": "b3ce5a1bc2510770114c91329808e0be96ac37ddd5d9c0735c67209c8ef90e62"
+  },
+  {
+    "original": "amex.webp",
+    "file": "amex.webp",
+    "width": 96,
+    "height": 96,
+    "bytes": 1710,
+    "sha256": "dac6370c8611a639dde2a20561cf3e1ca0b9038a3ed4439c45933634ac2c1d5b"
+  },
+  {
+    "original": "bancontact.webp",
+    "file": "bancontact.webp",
+    "width": 96,
+    "height": 72,
+    "bytes": 1064,
+    "sha256": "903983c7357b01fccd281cbcb646e83e6d5268bd64d4c7c36e36e26859c9c8d9"
+  },
+  {
+    "original": "bizum.webp",
+    "file": "bizum.webp",
+    "width": 256,
+    "height": 76,
+    "bytes": 7172,
+    "sha256": "f19dee62909cb928af9f355152b9a296ab636d2d5258f9bbb922ce6126d4dd1c"
+  },
+  {
+    "original": "blik.webp",
+    "file": "blik.webp",
+    "width": 96,
+    "height": 50,
+    "bytes": 892,
+    "sha256": "55b9d7e17fd65153603a52feab9c6bfd3278d7292613d649d553d604a73fa119"
+  },
+  {
+    "original": "mastercard.webp",
+    "file": "mastercard.webp",
+    "width": 96,
+    "height": 62,
+    "bytes": 822,
+    "sha256": "adb94afd3cfd4bda33c760e8394fd5639b0e06e4a0013b6349272fe2298d91bb"
+  },
+  {
+    "original": "mb-way.webp",
+    "file": "mb-way.webp",
+    "width": 128,
+    "height": 62,
+    "bytes": 1612,
+    "sha256": "9feec608ef9d2baa4788a26e903d87b95ee4859684b9e8eaa2d11ece878fae1d"
+  },
+  {
+    "original": "multibanco.webp",
+    "file": "multibanco.webp",
+    "width": 96,
+    "height": 113,
+    "bytes": 4662,
+    "sha256": "d0aabf423142b39c29a70a63012a9442d6b28dcf8c3310561b4c0bec30d04d29"
+  },
+  {
+    "original": "visa.webp",
+    "file": "visa.webp",
+    "width": 248,
+    "height": 89,
+    "bytes": 3050,
+    "sha256": "ea29538840c7ab13be664e812d015fce399b6976596197e801244d6d73893995"
+  }
+]

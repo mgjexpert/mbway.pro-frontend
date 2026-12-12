@@ -29,6 +29,50 @@ for (const [name, viewport] of Object.entries(sizes))
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    const marks = page.locator(".payment-brand-rail img");
+    await expect(marks).toHaveCount(10);
+    expect(
+      await marks.evaluateAll((images) => images.map((image) => image.alt)),
+    ).toEqual([
+      "MB WAY",
+      "Multibanco",
+      "Bizum",
+      "BLIK",
+      "PIX",
+      "USDT",
+      "American Express",
+      "Bancontact",
+      "Mastercard",
+      "Visa",
+    ]);
+    await expect
+      .poll(async () =>
+        marks.evaluateAll((images) =>
+          images.every((image) => image.complete && image.naturalWidth > 0),
+        ),
+      )
+      .toBe(true);
+    expect(
+      await marks.evaluateAll((images) =>
+        images.every((image) => {
+          const box = image.getBoundingClientRect();
+          return (
+            Math.abs(
+              box.width / box.height - image.naturalWidth / image.naturalHeight,
+            ) < 0.04 &&
+            getComputedStyle(image).objectFit === "contain" &&
+            getComputedStyle(image).filter === "none"
+          );
+        }),
+      ),
+    ).toBe(true);
+    await expect(page.locator("#payment-availability")).toContainText(
+      "Disponibilidade sujeita a integração e homologação",
+    );
+    await page
+      .locator(".payment-brand-collection")
+      .screenshot({ path: `${out}/payment-rail-${name}.png` });
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({
       path: `${out}/landing-${name}.png`,
       fullPage: true,
@@ -272,24 +316,50 @@ test("reduced motion disables grid animation", async ({ page }) => {
   ).toBe("grid-drift");
 });
 
-test('seasonal calendar and explicit overrides are independent of financial state', async ({page}) => {
-  const ts=require('../node_modules/typescript');
-  const vm=require('node:vm');
-  const path=require('node:path');
-  const code=ts.transpileModule(fs.readFileSync(path.resolve(__dirname,'../lib/season.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
-  const engine={};const environment={};vm.runInNewContext(code,{exports:engine,process:{env:environment}});
-  expect(engine.seasonForDate(new Date('2026-12-11T12:00:00Z'))).toBe('christmas');
-  expect(engine.seasonForDate(new Date('2026-12-27T12:00:00Z'))).toBe('new-year');
-  expect(engine.seasonForDate(new Date('2027-01-07T12:00:00Z'))).toBe('new-year');
-  expect(engine.seasonForDate(new Date('2027-01-08T12:00:00Z'))).toBe('standard');
-  await page.setViewportSize({width:1440,height:900});await page.goto('/');
-  for(const theme of ['standard','christmas','new-year','product-launch']){
-    environment.MBPRO_VISUAL_THEME=theme;environment.MBPRO_VISUAL_INTENSITY='subtle';
-    expect(engine.getSeason()).toEqual({theme,intensity:'subtle'});
-    await page.locator('.mbpro-site').evaluate((el,value)=>el.dataset.season=value,theme);
-    if(theme==='standard'||theme==='product-launch')await expect(page.locator('.seasonal-decor')).toBeHidden();
-    if(theme==='new-year')await expect(page.locator('.pine-left')).toBeHidden();
-    if(theme==='christmas')await expect(page.locator('.seasonal-decor')).toBeVisible();
-    await page.screenshot({path:`${out}/theme-${theme}.png`,fullPage:true,animations:'disabled'});
+test("seasonal calendar and explicit overrides are independent of financial state", async ({
+  page,
+}) => {
+  const ts = require("../node_modules/typescript");
+  const vm = require("node:vm");
+  const path = require("node:path");
+  const code = ts.transpileModule(
+    fs.readFileSync(path.resolve(__dirname, "../lib/season.ts"), "utf8"),
+    { compilerOptions: { module: ts.ModuleKind.CommonJS } },
+  ).outputText;
+  const engine = {};
+  const environment = {};
+  vm.runInNewContext(code, { exports: engine, process: { env: environment } });
+  expect(engine.seasonForDate(new Date("2026-12-11T12:00:00Z"))).toBe(
+    "christmas",
+  );
+  expect(engine.seasonForDate(new Date("2026-12-27T12:00:00Z"))).toBe(
+    "new-year",
+  );
+  expect(engine.seasonForDate(new Date("2027-01-07T12:00:00Z"))).toBe(
+    "new-year",
+  );
+  expect(engine.seasonForDate(new Date("2027-01-08T12:00:00Z"))).toBe(
+    "standard",
+  );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  for (const theme of ["standard", "christmas", "new-year", "product-launch"]) {
+    environment.MBPRO_VISUAL_THEME = theme;
+    environment.MBPRO_VISUAL_INTENSITY = "subtle";
+    expect(engine.getSeason()).toEqual({ theme, intensity: "subtle" });
+    await page
+      .locator(".mbpro-site")
+      .evaluate((el, value) => (el.dataset.season = value), theme);
+    if (theme === "standard" || theme === "product-launch")
+      await expect(page.locator(".seasonal-decor")).toBeHidden();
+    if (theme === "new-year")
+      await expect(page.locator(".pine-left")).toBeHidden();
+    if (theme === "christmas")
+      await expect(page.locator(".seasonal-decor")).toBeVisible();
+    await page.screenshot({
+      path: `${out}/theme-${theme}.png`,
+      fullPage: true,
+      animations: "disabled",
+    });
   }
 });

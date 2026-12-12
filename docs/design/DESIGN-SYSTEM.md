@@ -1,6 +1,6 @@
 # MB-Pro — Design System / DESIGN-002
 
-Esta implementação usa a maquete enviada pelo fundador como autoridade visual. Alterações de texto e dados respeitam as restrições da própria missão: sem saldos, cartões bancários, certificações ou disponibilidade comercial inventados. A faixa de marcas permanece pendente dos ficheiros binários anexados, ainda não acessíveis no disco.
+Esta implementação usa a maquete enviada pelo fundador como autoridade visual. Alterações de texto e dados respeitam as restrições da própria missão: sem saldos, cartões bancários, certificações ou disponibilidade comercial inventados. Os dez logótipos autorizados foram recebidos em ZIP e importados sem alterar os bytes. A maquete original continua pendente para comparação automatizada.
 
 ## Fundação
 
@@ -21,6 +21,7 @@ Variantes: `public/brand/mbpro-horizontal.svg`, `mbpro-compact.svg`, `mbpro-mono
 - `Brand`: identidade e link de início.
 - `SiteHeader`: navegação desktop/mobile sem links decorativos mortos.
 - `LivingGrid`: grelha CSS com perspectiva, onze fluxos SVG e 22 pontos luminosos decorativos; sem WebGL/canvas/dependência externa.
+- `PaymentBrandRail`: dez logótipos originais, dimensões intrínsecas, sem filtros/crop, ordem MB WAY antes de Multibanco e estado explícito de homologação.
 - `DashboardPreview`: composição React real, com licenças, gráfico e progresso explicitamente ilustrativos. Não usa screenshot de página nem saldos/cartões bancários.
 - `SeasonalDecor`: ramo, presente e laço SVG/CSS originais, sem imagens de marcas.
 - `WorkspaceShell`: identidade comum às rotas merchant/admin. Navegação mobile horizontal acessível, sem esconder as funcionalidades numa sidebar ausente.
