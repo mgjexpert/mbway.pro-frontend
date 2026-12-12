@@ -10,13 +10,6 @@ export function SiteHeader() {
       <div className="site-header-inner">
         <div className="brand-lockup">
           <Brand />
-          <span className="brand-divider" />
-          <div className="brand-descriptor">
-            <strong>MBWAY.PRO</strong>
-            <small>
-              Pagamentos <b>·</b> Licenças <b>·</b> Onboarding
-            </small>
-          </div>
         </div>
         <button
           className="menu-toggle icon-button"
@@ -33,19 +26,16 @@ export function SiteHeader() {
           aria-label="Navegação principal"
           onClick={() => setOpen(false)}
         >
-          <a href="#produto">
-            Produto <Icon name="down" size={12} />
-          </a>
-          <a href="#metodos">Métodos de pagamento</a>
+          <a href="#produto">Plataforma</a>
+          <a href="#metodos">Meios de pagamento</a>
           <a href="#planos">Licenças</a>
           <a href="#onboarding">Onboarding</a>
-          <a href="#planos">Preços</a>
           <Link href="/dashboard/support">Suporte</Link>
+          <Link className="mobile-login-link" href="/login">
+            Iniciar sessão
+          </Link>
         </nav>
         <div className="header-actions">
-          <span className="language-label" aria-label="Português de Portugal">
-            <span aria-hidden="true">🇵🇹</span> PT
-          </span>
           <Link className="btn btn-outline" href="/login">
             Iniciar sessão
           </Link>
