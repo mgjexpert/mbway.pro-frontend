@@ -12,9 +12,9 @@ Tipografia: DM Sans variável para texto, Manrope variável para títulos. Fonte
 
 ## Identidade
 
-A proposta MB-Pro é um monograma geométrico próprio e wordmark. Não reutiliza ou redesenha o logótipo MB WAY. A identidade MBWAY.PRO permanece explícita no lockup, navegação, cópia e rodapé.
+A identidade MB-Pro combina dois percursos ascendentes entrelaçados num símbolo esmeralda, com um ponto dourado e wordmark Manrope. O mesmo desenho é usado no componente partilhado, favicon e variantes SVG. Não reutiliza ou redesenha o logótipo MB WAY. A identidade MBWAY.PRO permanece explícita no lockup, navegação, cópia e rodapé.
 
-Variantes: `public/brand/mbpro-horizontal.svg`, `mbpro-compact.svg`, `mbpro-monochrome.svg`, `mbpro-dark.svg`, `mbpro-light.svg`, `favicon.svg`. São propostas para aprovação visual, não uma nova marca já publicada.
+Variantes: `public/brand/mbpro-horizontal.svg`, `mbpro-compact.svg`, `mbpro-monochrome.svg`, `mbpro-dark.svg`, `mbpro-light.svg`, `favicon.svg`. A versão anterior foi publicada no release `269b414`; este refinamento atualiza todas as variantes em conjunto.
 
 ## Componentes
 
@@ -68,3 +68,13 @@ NODE_PATH=/workspace/mbway-visual-tools/node_modules \
 Num checkout fora deste ambiente, instalar numa pasta QA externa `@playwright/test@1.66.0` e `@axe-core/playwright@4.14.1`, apontar NODE_PATH para esse node_modules e ajustar o caminho do Chromium e saída na configuração. Não é necessário adicionar dependências ao bundle da aplicação.
 
 Ver `TEST-REPORT.md` para resultados e limitações. A comparação quantitativa com a maquete aguarda o ficheiro original. Nunca aprovar screenshots atuais automaticamente como baseline.
+
+## Refinamento de identidade e autenticação — dezembro de 2026
+
+`components/auth-atmosphere.tsx` e `app/auth-experience.css` compõem um cenário original para `/login` e `/register`: verde profundo, aurora, árvore de luz em espiral, estrela dourada, presentes vetoriais, ornamentos suspensos e partículas. A referência PushinPay fornecida na conversa orientou apenas a direção de ambiente festivo e a disposição em duas áreas. Não foram usados os seus assets, marca, textos ou código. O Visualize não estava disponível; a ilustração foi construída em SVG/CSS local, sem novas dependências.
+
+Em desktop, o cenário ocupa a coluna esquerda; em mobile, transforma-se num cabeçalho compacto acima do formulário. O Copilot fica no fluxo da página nestas rotas mobile para não cobrir os campos ou links. Os formulários mantêm handlers, payloads e estados existentes.
+
+Animação decorativa: aurora 20s, neve 12–20s, balanço dos ornamentos 8–11s, brilho da árvore 8s e partículas 5s. Existe controlo de pausa/retoma acessível por teclado; `prefers-reduced-motion` desliga o movimento automaticamente. O cenário é específico da campanha Natal/fim de ano 2026–2027 e não depende do estado financeiro nem do calendário de temas da landing.
+
+`qa/auth-visual.spec.cjs` acrescenta seis combinações rota/viewport (1440×1000, 1920×1080 e 390×844), auditoria axe, verificação de overflow, pausa por teclado e ausência de sobreposição do Copilot com os links mobile. Para testar outro servidor, definir `MBPRO_TEST_URL`.

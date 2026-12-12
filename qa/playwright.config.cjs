@@ -1,7 +1,7 @@
 const { defineConfig } = require("@playwright/test");
 module.exports = defineConfig({
   testDir: ".",
-  testMatch: "design-002.spec.cjs",
+  testMatch: ["design-002.spec.cjs", "auth-visual.spec.cjs"],
   workers: 1,
   retries: 0,
   timeout: 30000,
@@ -17,7 +17,7 @@ module.exports = defineConfig({
     ],
   ],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: process.env.MBPRO_TEST_URL || "http://localhost:3000",
     locale: "pt-PT",
     timezoneId: "Europe/Lisbon",
     reducedMotion: "reduce",

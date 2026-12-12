@@ -2,9 +2,9 @@
 
 Data: 11 de dezembro de 2026. Branch: `feat/mbpro-visual-experience`. Base inspecionada: `91da80f` (branch local inicial `work`, sem alterações). Não se substituiu o trabalho funcional nem se alterou o backend.
 
-## Resultado e limites da entrega
+## Resultado e limites da entrega inicial
 
-A proposta visual está implementada para revisão local. **A missão ainda não está concluída na íntegra**: falta comparar automaticamente com o ficheiro original da maquete e produzir o preview Vercel autenticado. Os dez logótipos foram entretanto recebidos em ZIP e integrados. Não foi publicado em produção.
+Estado histórico da entrega inicial, anterior ao deployment autorizado: a proposta visual estava implementada para revisão local. **A missão ainda não está concluída na íntegra**: falta comparar automaticamente com o ficheiro original da maquete e produzir o preview Vercel autenticado. Os dez logótipos foram entretanto recebidos em ZIP e integrados. Não foi publicado em produção.
 
 A imagem visível na conversa foi usada para reproduzir a hierarquia: header branco com lockup, hero mint em duas colunas, destaque verde, dashboard inclinado, malha luminosa, sazonalidade Christmas, Copilot, faixa de métodos, onboarding e princípios institucionais. Foi feita revisão visual das capturas reais desktop e mobile e uma segunda passagem para compactar a composição desktop.
 
@@ -64,3 +64,13 @@ Backend financeiro, Supabase migrations, secrets, APIs, sessão e lógica de ati
 Acesso Vercel não está disponível nesta sessão: plugin ausente, CLI não previamente instalada, nenhum binding VERCEL_TOKEN/NOW_TOKEN nem projeto local autenticado detetado. Não se pediu nem imprimiu um token, e não se tentou publicar. O destino indicado pela missão foi registado, mas não se alegou que existe um preview novo. É necessário disponibilizar a integração Vercel autenticada para executar o deployment de preview da branch; produção continua bloqueada até aprovação visual e funcional explícita.
 
 O ZIP Asset_MeiosDePagamento.zip resolveu o acesso aos dez logótipos: importados com bytes preservados, dimensões e hashes documentados em public/brands/payments/manifest.json. A maquete não está no ZIP e continua necessária para alinhar o viewport de referência e executar o diff real. A aprovação de fidelidade final permanece pendente.
+
+## Atualização — produção e refinamento de autenticação
+
+A restrição de publicação indicada na entrega inicial foi posteriormente levantada pelo utilizador. O release `269b414093542e1ce6188162d583e7ab10f3e5f8` foi enviado para `main`, com CI GitHub e Vercel concluídos com sucesso. Acesso HTTP direto ao domínio continua limitado pela política de rede do ambiente; não se confunde o estado do deployment com uma inspeção real do domínio.
+
+O refinamento seguinte substitui a identidade partilhada e as seis variantes SVG, e adiciona os cenários originais animados em `/login` e `/register`. Nenhuma dependência runtime foi adicionada. Backend, autenticação e contratos financeiros permanecem iguais.
+
+Validação local: build de produção e TypeScript passaram; suite consolidada com 19 testes passou, incluindo os 12 testes anteriores e sete de autenticação visual/movimento. Axe não detetou violações nas seis combinações de autenticação. Inspeção visual manual de login desktop/mobile e registo wide concluída; a sobreposição do Copilot mobile foi identificada e corrigida, com teste de geometria. Os testes de formulários continuam a intercetar pedidos sintéticos; não representam uma autenticação real contra produção.
+
+Capturas do refinamento em `/workspace/mbway-visual-tools/auth-refinement/`: `login-desktop.png`, `login-wide.png`, `login-mobile.png`, `register-desktop.png`, `register-wide.png`, `register-mobile.png` e relatórios `axe-*.json`. A inspiração fornecida é uma direção visual, não uma referência para igualdade de píxeis.

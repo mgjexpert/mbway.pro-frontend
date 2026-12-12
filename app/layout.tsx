@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./mbpro.css";
+import "./auth-experience.css";
 import { Copilot } from "@/components/copilot";
 
 export const metadata: Metadata = {
