@@ -1,80 +1,88 @@
-# MB-Pro — Design System / DESIGN-002
+# MB-Pro — Design System / DESIGN-003
 
-Esta implementação usa a maquete enviada pelo fundador como autoridade visual. Alterações de texto e dados respeitam as restrições da própria missão: sem saldos, cartões bancários, certificações ou disponibilidade comercial inventados. Os dez logótipos autorizados foram recebidos em ZIP e importados sem alterar os bytes. A maquete original continua pendente para comparação automatizada.
-
-## Fundação
-
-Next.js 15 App Router, React 19, TypeScript strict. Sem novo framework UI, runtime de animação ou biblioteca de gráficos. O backend, contratos API, cookies, autorização, migrations e lógica de ativação não foram alterados. Alterações merchant no checkout são apenas texto, para não expor a identidade upstream; formulários, polling e payloads permanecem iguais.
-
-`app/mbpro.css` define o sistema novo sobre as classes existentes. Cores: ink #102a30, muted #52676c, emerald #007c64, deep green #005642, mint #e2f7f0, background #f6faf9, border #dbe8e5. Painéis têm raio 14–20px, bordas discretas e sombras difusas. Botões têm raio 9px e foco visível de 3px. Espaçamentos principais: 8, 12, 16, 24, 32 e 40px.
-
-Tipografia: DM Sans variável para texto, Manrope variável para títulos. Fontes WOFF2 locais em `public/fonts`, servidas sem Google Fonts e sem dependência npm no runtime. Pesos são usados para hierarquia, sem imagens de texto. Licenças OFL incluídas. A marca SVG usa Arial como família genérica para permitir edição vetorial; converter texto em curvas é uma etapa de arte-final futura.
+A referência canónica é o board fornecido na missão DESIGN-003. O briefing e a análise ótica estão em `references/`. A landing existente conserva estrutura, conteúdo, meios de pagamento e tema; a marca partilhada evolui em toda a aplicação. Esta entrega fica numa branch visual, PR e Preview, sem publicação automática em produção.
 
 ## Identidade
 
-A identidade MB-Pro combina dois percursos ascendentes entrelaçados num símbolo esmeralda, com um ponto dourado e wordmark Manrope. O mesmo desenho é usado no componente partilhado, favicon e variantes SVG. Não reutiliza ou redesenha o logótipo MB WAY. A identidade MBWAY.PRO permanece explícita no lockup, navegação, cópia e rodapé.
+A marca é uma fita M vetorial, com três superfícies sobrepostas, esmeralda nas dobras e turquesa iluminada no topo. Não tem caixa, ponto dourado, símbolos de marca registada ou afiliação com marcas de pagamento. O lockup reúne MB-Pro e a assinatura MBWAY.PRO. `BrandMark` é o símbolo; `Brand` é o link de início com nome acessível. IDs de gradiente usam `useId`, evitando colisões entre instâncias e hidratação.
 
-Variantes: `public/brand/mbpro-horizontal.svg`, `mbpro-compact.svg`, `mbpro-monochrome.svg`, `mbpro-dark.svg`, `mbpro-light.svg`, `favicon.svg`. A versão anterior foi publicada no release `269b414`; este refinamento atualiza todas as variantes em conjunto.
+`public/brand/`: principal, horizontal, compacta, símbolo, dark, light, monocromática, favicon, ícone de aplicação e versão animada. SVG genuíno, sem raster embutido ou referências externas. O wordmark dos ficheiros SVG usa texto vetorial com fallback Arial; a aplicação usa Inter Tight. Para uma arte-final tipográfica totalmente invariável, o texto pode ser convertido em curvas numa revisão de marca posterior.
 
-## Componentes
+## Tokens
 
-- `Brand`: identidade e link de início.
-- `SiteHeader`: navegação desktop/mobile sem links decorativos mortos.
-- `LivingGrid`: grelha CSS com perspectiva, onze fluxos SVG e 22 pontos luminosos decorativos; sem WebGL/canvas/dependência externa.
-- `PaymentBrandRail`: dez logótipos originais, dimensões intrínsecas, sem filtros/crop, ordem MB WAY antes de Multibanco e estado explícito de homologação.
-- `DashboardPreview`: composição React real, com licenças, gráfico e progresso explicitamente ilustrativos. Não usa screenshot de página nem saldos/cartões bancários.
-- `SeasonalDecor`: ramo, presente e laço SVG/CSS originais, sem imagens de marcas.
-- `WorkspaceShell`: identidade comum às rotas merchant/admin. Navegação mobile horizontal acessível, sem esconder as funcionalidades numa sidebar ausente.
-- `InfoPage`: estados informativos para funcionalidades sem API. Não contém formulários financeiros simulados.
-- `Copilot`: guia informativo não modal, tópicos locais, foco inicial e Escape com restituição de foco. Não envia mensagens, usa LLM, consulta dados da conta nem executa ações financeiras. A integração real depende de contrato autorizado futuro.
-- `app/dashboard/loading.tsx`: skeleton; transição leve nas páginas de trabalho.
+`app/premium.css` centraliza os tokens `--p-*`. O âmbito de autenticação e workspace evita substituir a composição da landing.
 
-## Estados e segurança de conteúdo
+| Token | Valor / uso |
+| --- | --- |
+| Navy | `#081F2A`, sidebar, fundo tecnológico |
+| Deep emerald | `#00564A`, texto e sombras verdes |
+| Emerald | `#008B79`, interação principal |
+| Turquoise | `#3FD6B3`, luz, fita e gráficos |
+| Electric blue | `#3B82F6`, foco e informação |
+| Mint | `#E8F7F4`, superfícies de apoio |
+| Ivory | `#F8FAF6`, formulários |
+| Graphite | `#10262B`, texto |
+| Bordas | `#DCE7EB`, 1px |
+| Raios | 6–10px controlos, 13–16px cards, 20–26px painéis |
+| Espaçamento | 4, 8, 12, 16, 20, 24, 32, 48px |
+| Motion | 160ms feedback, 280ms transições, easing `cubic-bezier(.2,.8,.2,1)` |
 
-As rotas existentes de checkout, licenças, transações, API Keys e admin mantêm os handlers originais. Os estados de conta mostrados no overview vêm da resposta `/api/me`; uma conta não-DEMO não é presumida ACTIVE. O guia público `/demo` é puramente ilustrativo e não cria sessão ou conta real.
+Inter Tight variável (100–900), WOFF2 latin local, OFL. Manrope/DM Sans locais mantidos na landing. Não há fontes externas no runtime. O pacote Fontsource foi usado apenas para obter o ficheiro e licença, sem adicionar dependência npm.
 
-Onboarding, encomendas agregadas, liberações, destinos, developers e suporte ganharam superfícies visuais. Quando faltam APIs, estas dizem “em preparação” e não permitem submissões fictícias. Nenhuma gestão de providers é introduzida no merchant.
+## Componentes e padrões reutilizáveis
 
-## Movimento e acessibilidade
+- `Button`: primary/light/ghost, hover, pressed, foco, disabled, busy com spinner e estado success.
+- `Field`: input com label, ícone, autocomplete, validação contextual, `aria-invalid`, descrição e alternância da palavra-passe. Selects usam o controlo nativo e os mesmos tokens, sem biblioteca duplicada.
+- `Card`, `Badge`, `EmptyState`, `ErrorState`, `Skeleton`, `Progress`, `Toast`: superfícies e estados partilhados. Progress só deve receber percentagens fundamentadas por um contrato; o dashboard não deduz percentagens de onboarding.
+- `Dialog`: elemento nativo `dialog`, modal, Escape e foco geridos pelo browser; usado para navegação rápida e perfil/sessão.
+- `Tooltip`: dica no hover/foco sobre controlos que já têm nome acessível.
+- `SegmentedControl`: seleção de período com `aria-pressed`; não usa `role=tab` porque filtra a mesma série em vez de alternar painéis independentes.
+- `WorkspaceShell`: sidebar recolhível no desktop, compacta no tablet e navegação horizontal no mobile; links mantêm rótulos acessíveis. Perfil usa um diálogo acessível em vez de um dropdown ornamental.
+- Tabela de licenças com semântica `table/row/cell`, badges, referência copiável e expansão de lista quando existem mais de três registos. Tabelas financeiras existentes mantêm os contratos e recebem os tokens do workspace.
+- `OperationChart`: barras interativas, tooltips por rato/teclado e períodos DEMO 7/30/90 dias. Sem biblioteca de gráficos ou valores monetários simulados.
 
-Animações CSS: grelha 24s, fluxos 12s, pontos 6s, barras com entrada 0.8s e transições 0.18–0.3s. `prefers-reduced-motion` desativa todas as animações e transições sem esconder conteúdo. Pontos, malha e decorações são `aria-hidden`. Ícones de UI são SVG locais; controlos têm rótulos e foco visível. O menu mobile usa `aria-expanded`, os erros dos formulários mantêm `role=alert` e o Copilot distingue informação de ação.
+Acessibilidade: foco visível, labels persistentes, controlos sem ícones sem nome, cores AA nas superfícies auditadas, mensagens de erro com alert, histórico do guia com log e progressão de registo com `aria-current=step`.
 
-O dashboard em miniatura é uma composição ilustrativa; a sua microtipografia não substitui o dashboard de uso real. Em mobile ele é reduzido como pré-visualização; as páginas de trabalho mantêm texto de leitura e navegação próprios.
+## Autenticação
 
-## Temas sazonais
+`AuthAtmosphere` compõe globo abstrato, grelha esférica, malha ondulante, correntes luminosas e placa translúcida com símbolo. São SVG/CSS originais, sem mapa de cobertura, claims territoriais ou assets da PushinPay. Registo usa passos geométricos iluminados. O formulário claro sobrepõe-se à paisagem; mobile conserva um cabeçalho compacto acima dos campos.
 
-`lib/season.ts` lê apenas configuração visual do servidor:
+Login preserva `POST /api/auth/login`, payload email/password e destino `/dashboard`. Registo mantém o payload original de `POST /api/auth/signup`: display_name, email, password, company_name, business_type, monthly_volume_band, whatsapp, telegram, operating_countries. Estado apenas em memória; não guarda credenciais em storage. Etapas Conta → Empresa → Confirmação. Não envia pedido até confirmação. Nome/email/palavra-passe são obrigatórios e um contacto WhatsApp ou Telegram é exigido antes de avançar. Regras coincidem com o backend: nome >=2, password 10–128, email válido. Com sessão regressa ao dashboard; sem sessão mostra confirmação de email.
 
-- `MBPRO_VISUAL_THEME=standard|christmas|new-year|product-launch|auto`.
-- `MBPRO_VISUAL_INTENSITY=subtle|balanced|festive`.
-- Default desta proposta: christmas / balanced, para reproduzir a maquete.
-- Auto: Christmas 1–26 dezembro; New Year 27 dezembro–7 janeiro; Standard nos restantes dias. Datas UTC. Product Launch é ativado explicitamente.
-- A landing revalida de hora em hora para permitir a mudança de calendário. Configurações de build/env exigem reconstrução conforme o host.
+OAuth, recuperação de palavra-passe e “manter sessão” não são apresentados como funcionalidades disponíveis porque não existe contrato confirmado para estas ações. Handlers, cookies e autorização do servidor permanecem iguais.
 
-O tema altera só apresentação. Não controla preço, processamento, autorização, ativação, ordem ou resultado de pagamentos. Os temas Standard e Product Launch removem adereços natalícios. New Year remove ramo/presente e ajusta a paleta. Intensidade não altera informação funcional.
+## Dados do merchant
 
-## Execução e QA
+`MerchantProvider` lê apenas `/api/me` e `/api/licenses/me`, com cancelamento, estado de carga, erro parcial de licenças e repetição real do pedido. 401 encaminha para login. Não adiciona endpoints nem permissões. Os dados não são persistidos no browser.
 
-Instalação e build normais: `npm install --package-lock=false`, `npm run typecheck -- --incremental false`, `NEXT_TELEMETRY_DISABLED=1 npm run build`. Não foi criado lockfile porque o repositório não tinha um e esta missão não muda a política de dependências. A aplicação deve receber `MBWAY_BACKEND_URL` no servidor.
+- DEMO confirmado: exemplos sintéticos e rótulos persistentes; gráfico, referências e timeline explicitamente de demonstração.
+- Em validação/onboarding: estado confirmado, próximos passos e licenças reais; sem séries fictícias.
+- ACTIVE: contagem de licenças realmente ACTIVE e processamento apenas se `processing_enabled===true`; sem métricas inventadas.
+- Suspensa/restrita/rejeitada/encerrada: aviso de acompanhamento prevalece mesmo sobre um sinal DEMO desatualizado; não sugere ativação.
+- API de licenças indisponível: mostra `—` e erro recuperável, nunca zero inventado.
 
-No ambiente preparado, as ferramentas QA estão isoladas em `/workspace/mbway-visual-tools`. Executar:
+Email confirmado vem de `user.email_confirmed`. Não existem dados suficientes para uma percentagem global de onboarding. Eventos reais derivam apenas de `activated_at`; sem datas reais não se fabrica uma timeline. Referências de licenças são diferenciadas de contas virtuais/bancárias. As contas virtuais continuam em preparação no contrato existente.
+
+## Copilot
+
+Painel lateral expansível com identidade própria, tópicos contextuais, histórico de perguntas/respostas durante a sessão e pesquisa de temas. Identificado como **guia informativo local**, sem motor de IA. As sugestões adaptam-se à página e ao estado da conta; não afirma consultar encomendas ou documentos inexistentes. Respostas imediatas locais, sem simular processamento remoto. Links reais para páginas autorizadas. Escape restitui foco à origem. Histórico pode ser limpo e é descartado quando muda o perfil; sem persistência ou envio de texto.
+
+O FAB permanece nas páginas públicas; no workspace o acesso está no header/sidebar para não sobrepor ações. Não confirma pagamentos, ativa licenças, altera permissões ou movimenta fundos.
+
+## Movimento e temas
+
+Globo 80s, malha 18s, placa 10s, brilho 6–7s. Animação restrita a elementos decorativos `aria-hidden`; controlo de pausa/retoma e `prefers-reduced-motion` em todas as superfícies novas. Skeleton e marca animada são puramente estados de apresentação.
+
+`getSeason()` mantém `standard|christmas|new-year|product-launch|auto` e intensidade `subtle|balanced|festive`. Auth passa a reutilizar a configuração: Natal/ano novo acrescentam luz dourada e dois pequenos apontamentos facetados. Sem árvores, presentes ou decoração sobre campos. Standard/Product Launch omitem esses apontamentos. A escolha visual não modifica negócio, preço ou autorização. A landing conserva os temas anteriores. Valores de ambiente em rotas estáticas requerem rebuild para atualização.
+
+## Execução
 
 ```sh
-NODE_PATH=/workspace/mbway-visual-tools/node_modules \
-  /workspace/mbway-visual-tools/node_modules/.bin/playwright test \
-  --config qa/playwright.config.cjs
+npm run typecheck -- --incremental false
+NEXT_TELEMETRY_DISABLED=1 npm run build
+MBWAY_BACKEND_URL=http://localhost:4000 npm run start -- --port 3005
+MBPRO_TEST_URL=http://localhost:3005 NODE_PATH=/workspace/mbway-visual-tools/node_modules \
+  /workspace/mbway-visual-tools/node_modules/.bin/playwright test --config qa/playwright.config.cjs
 ```
 
-Num checkout fora deste ambiente, instalar numa pasta QA externa `@playwright/test@1.66.0` e `@axe-core/playwright@4.14.1`, apontar NODE_PATH para esse node_modules e ajustar o caminho do Chromium e saída na configuração. Não é necessário adicionar dependências ao bundle da aplicação.
-
-Ver `TEST-REPORT.md` para resultados e limitações. A comparação quantitativa com a maquete aguarda o ficheiro original. Nunca aprovar screenshots atuais automaticamente como baseline.
-
-## Refinamento de identidade e autenticação — dezembro de 2026
-
-`components/auth-atmosphere.tsx` e `app/auth-experience.css` compõem um cenário original para `/login` e `/register`: verde profundo, aurora, árvore de luz em espiral, estrela dourada, presentes vetoriais, ornamentos suspensos e partículas. A referência PushinPay fornecida na conversa orientou apenas a direção de ambiente festivo e a disposição em duas áreas. Não foram usados os seus assets, marca, textos ou código. O Visualize não estava disponível; a ilustração foi construída em SVG/CSS local, sem novas dependências.
-
-Em desktop, o cenário ocupa a coluna esquerda; em mobile, transforma-se num cabeçalho compacto acima do formulário. O Copilot fica no fluxo da página nestas rotas mobile para não cobrir os campos ou links. Os formulários mantêm handlers, payloads e estados existentes.
-
-Animação decorativa: aurora 20s, neve 12–20s, balanço dos ornamentos 8–11s, brilho da árvore 8s e partículas 5s. Existe controlo de pausa/retoma acessível por teclado; `prefers-reduced-motion` desliga o movimento automaticamente. O cenário é específico da campanha Natal/fim de ano 2026–2027 e não depende do estado financeiro nem do calendário de temas da landing.
-
-`qa/auth-visual.spec.cjs` acrescenta seis combinações rota/viewport (1440×1000, 1920×1080 e 390×844), auditoria axe, verificação de overflow, pausa por teclado e ausência de sobreposição do Copilot com os links mobile. Para testar outro servidor, definir `MBPRO_TEST_URL`.
+Ferramentas QA isoladas: Playwright 1.66.0, axe 4.14.1, Chromium do sistema. Nenhuma dependência runtime adicionada, nenhum lockfile/política de pacote alterado. Evidências e limitações em `DESIGN-003-REPORT.md`. A auditoria automática não substitui certificação integral de acessibilidade ou testes reais contra produção.

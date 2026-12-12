@@ -1,0 +1,33 @@
+name: Public release smoke
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-smoke.yml'
+      - 'scripts/release-smoke.mjs'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-smoke:
+    name: public-smoke (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [frontend, api]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check public sites and API without credentials
+        run: node scripts/release-smoke.mjs "${{ matrix.target }}"

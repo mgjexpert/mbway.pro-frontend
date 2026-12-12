@@ -2,6 +2,26 @@ const { test, expect } = require("@playwright/test");
 const { AxeBuilder } = require("@axe-core/playwright");
 const fs = require("node:fs");
 const out = "/workspace/mbway-visual-tools/design-002";
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/me", (r) =>
+    r.fulfill({
+      json: {
+        data: {
+          user: { email: "visual@example.test", email_confirmed: true },
+          merchant: {
+            display_name: "Visual QA",
+            status: "DEMO",
+            is_demo: true,
+            processing_enabled: false,
+          },
+        },
+      },
+    }),
+  );
+  await page.route("**/api/licenses/me", (r) =>
+    r.fulfill({ json: { data: [] } }),
+  );
+});
 const sizes = {
   desktop1920: { width: 1920, height: 1080 },
   desktop1440: { width: 1440, height: 900 },
@@ -118,15 +138,15 @@ test("mobile menu and Copilot keyboard flow", async ({ page }) => {
   await expect(dialog).toBeVisible();
   await expect(dialog).toBeFocused();
   await page.getByRole("button", { name: "Como começar?" }).click();
-  await expect(page.getByRole("status")).toContainText("Cria a tua conta");
+  await expect(page.getByRole("log")).toContainText("Cria a tua conta");
   await page
     .getByRole("button", { name: "Contactar suporte", exact: true })
     .click();
-  await expect(page.getByRole("status")).toContainText("não cria tickets");
+  await expect(page.getByRole("log")).toContainText("não cria tickets");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Copilot", exact: true }),
+    page.getByRole("button", { name: "Abrir guia", exact: true }),
   ).toBeFocused();
 });
 test("auth forms retain request contracts; synthetic requests only", async ({
@@ -147,7 +167,9 @@ test("auth forms retain request contracts; synthetic requests only", async ({
   await page
     .getByLabel("Palavra-passe", { exact: true })
     .fill("synthetic-password");
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Entrar na plataforma", exact: true })
+    .click();
   await expect(
     page
       .getByRole("alert")
@@ -164,9 +186,13 @@ test("auth forms retain request contracts; synthetic requests only", async ({
   await page.goto("/register");
   await page.getByLabel("Nome completo").fill("Visual DEMO");
   await page.getByLabel("Email profissional").fill("visual@example.test");
-  await page.getByLabel("Palavra-passe").fill("synthetic-password");
+  await page
+    .getByLabel("Palavra-passe", { exact: true })
+    .fill("synthetic-password");
+  await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await page.getByLabel("WhatsApp").fill("+351000000000");
   await page.getByLabel("Países de operação").fill("Portugal");
+  await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await page
     .getByRole("button", { name: "Criar conta e aceder à DEMO" })
     .click();
@@ -194,9 +220,9 @@ test("DEMO and pending merchants preserve server states", async ({ page }) => {
       "Visual QA",
     );
     if (status === "DEMO")
-      await expect(page.getByText("Modo DEMO ativo.")).toBeVisible();
+      await expect(page.getByText("Estás no modo DEMO.")).toBeVisible();
     else {
-      await expect(page.getByText("PAID_PENDING_REVIEW").first()).toBeVisible();
+      await expect(page.getByText("Em validação").first()).toBeVisible();
       await expect(page.getByText("Licença comercial ativa.")).toHaveCount(0);
     }
     await page.screenshot({
@@ -206,7 +232,7 @@ test("DEMO and pending merchants preserve server states", async ({ page }) => {
     await page.unroute("**/api/me");
   }
 });
-test("checkout pending state never presents activation; contract unchanged", async ({
+test("checkout shows PIX while pending and hides it after confirmed payment", async ({
   page,
 }) => {
   await page.route("**/api/plans", (route) =>
@@ -245,13 +271,14 @@ test("checkout pending state never presents activation; contract unchanged", asy
       },
     });
   });
+  let orderStatus = "PENDING";
   await page.route("**/api/billing/orders/qa-order", (route) =>
     route.fulfill({
       json: {
         data: {
           id: "qa-order",
-          status: "PENDING",
-          payment: { status: "PENDING" },
+          status: orderStatus,
+          payment: { status: orderStatus === "PAID" ? "CONFIRMED" : "PENDING" },
         },
       },
     }),
@@ -265,13 +292,19 @@ test("checkout pending state never presents activation; contract unchanged", asy
   await expect(page.getByText("Estado do pagamento: PENDING")).toBeVisible();
   await page.getByRole("button", { name: "Atualizar estado" }).click();
   await expect(
-    page.getByText("Pagamento confirmado. Conta ativada."),
+    page.getByText("Pagamento confirmado.", { exact: true }),
   ).toHaveCount(0);
   await expect(page.getByText(/MisticPay/)).toHaveCount(0);
   await page.screenshot({
     path: `${out}/checkout-pending.png`,
     fullPage: true,
   });
+  await expect(page.getByLabel("PIX copia e cola")).toBeVisible();
+  orderStatus = "PAID";
+  await page.getByRole("button", { name: "Atualizar estado" }).click();
+  await expect(page.getByText("Pagamento confirmado.", { exact: true })).toBeVisible();
+  await expect(page.getByLabel("PIX copia e cola")).toHaveCount(0);
+  await expect(page.getByText(/Conta ativada/)).toHaveCount(0);
 });
 test("new information surfaces and admin denied state remain honest", async ({
   page,

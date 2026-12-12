@@ -1,17 +1,21 @@
 const { defineConfig } = require("@playwright/test");
 module.exports = defineConfig({
   testDir: ".",
-  testMatch: ["design-002.spec.cjs", "auth-visual.spec.cjs"],
+  testMatch: [
+    "design-002.spec.cjs",
+    "auth-visual.spec.cjs",
+    "design-003.spec.cjs",
+  ],
   workers: 1,
   retries: 0,
   timeout: 30000,
-  outputDir: "/workspace/mbway-visual-tools/design-002/results",
+  outputDir: "/workspace/mbway-visual-tools/design-003/results",
   reporter: [
     ["list"],
     [
       "html",
       {
-        outputFolder: "/workspace/mbway-visual-tools/design-002/report",
+        outputFolder: "/workspace/mbway-visual-tools/design-003/report",
         open: "never",
       },
     ],
