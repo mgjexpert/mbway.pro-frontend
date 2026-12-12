@@ -5,6 +5,7 @@ module.exports = defineConfig({
     "design-002.spec.cjs",
     "auth-visual.spec.cjs",
     "design-003.spec.cjs",
+    "phase1-release.spec.cjs",
   ],
   workers: 1,
   retries: 0,
