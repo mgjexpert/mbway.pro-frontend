@@ -15,6 +15,11 @@ permissions:
 
 jobs:
   public-smoke:
+    name: public-smoke (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [frontend, api]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -25,4 +30,4 @@ jobs:
         with:
           node-version: 22
       - name: Check public sites and API without credentials
-        run: node scripts/release-smoke.mjs
+        run: node scripts/release-smoke.mjs "${{ matrix.target }}"

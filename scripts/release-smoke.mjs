@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const site = "https://mbway.pro";
 const api = "https://api.mbway.pro";
 const isProductionRelease = process.env.GITHUB_EVENT_NAME === "push";
-const checks = [
+const allChecks = [
   ["Landing", site, "/", 200, async r => assert.ok(/MBWAY\.PRO/i.test(await r.text()), "Marca ausente.")],
   ["Login", site, "/login", 200, async r => {
     const html = await r.text();
@@ -26,6 +26,10 @@ const checks = [
     assert.ok((await r.json()).data.plans.length > 0, "O catálogo não tem planos.");
   }],
 ];
+const target = process.argv[2] ?? "all";
+assert.ok(["all", "frontend", "api"].includes(target), "Unknown smoke target");
+const checks = allChecks.filter(([, origin]) => target === "all" || (target === "frontend" ? origin === site : origin === api));
+const report = message => console.log(process.env.GITHUB_ACTIONS ? "::notice::" + message : message);
 
 async function verify([label, origin, path, status, inspect]) {
   const options = {
@@ -67,11 +71,13 @@ const maxAttempts = isProductionRelease ? 10 : 1;
 for (let attempt = 1; attempt <= maxAttempts; attempt++) {
   const results = await Promise.allSettled(checks.map(verify));
   if (results.every(result => result.status === "fulfilled")) {
-    for (const result of results) console.log(result.value);
+    for (const result of results) report(result.value);
     break;
   }
   for (const [index, result] of results.entries()) {
-    if (result.status === "fulfilled") console.log(result.value);
+    if (result.status === "fulfilled") {
+      if (attempt === maxAttempts) report(result.value);
+    }
     else {
       const message = `${checks[index][0]}: ${result.reason.message}`;
       const upstreamCause = result.reason.cause?.code ?? result.reason.cause?.message;
@@ -81,7 +87,7 @@ for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     }
   }
   if (attempt === maxAttempts) {
-    if (!isProductionRelease) {
+    if (!isProductionRelease && target !== "frontend") {
       for (const [origin, paths] of [
         ["https://mbway-pro-git-feat-final-release-001-mgj-expert.vercel.app", ["/login"]],
         ["https://mbway-pro-api-git-feat-phase1-license-engine-mgj-expert.vercel.app", ["/api/health/live", "/health/live"]],
