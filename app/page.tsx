@@ -35,7 +35,7 @@ export default function HomePage() {
   const season = getSeason();
   return (
     <div
-      className="mbpro-site"
+      className="mbpro-site public-landing"
       data-season={season.theme}
       data-intensity={season.intensity}
     >
@@ -45,30 +45,26 @@ export default function HomePage() {
       <SiteHeader />
       <main id="conteudo">
         <section
-          className="launch-hero"
+          className="launch-hero landing-hero"
+          data-landing="design-003"
           id="produto"
           aria-labelledby="hero-heading"
         >
           <LivingGrid />
           <SeasonalDecor />
           <div className="hero-container">
-            <div className="launch-notice">
-              <Icon name="bolt" size={16} />
-              <strong>UMA NOVA EXPERIÊNCIA</strong>
-              <span />
-              <p>MBWAY.PRO — Licenças e onboarding, num só lugar.</p>
-              <Icon name="sparkle" size={14} />
-            </div>
             <div className="hero-composition">
               <div className="hero-copy">
+                <p className="landing-kicker">
+                  <span /> Plataforma MB-Pro
+                </p>
                 <h1 id="hero-heading">
-                  Rotas de pagamento, licenças e onboarding{" "}
-                  <em>para o próximo passo do teu negócio.</em>
+                  Prepara o teu negócio
+                  <em>para o próximo pagamento.</em>
                 </h1>
                 <p className="hero-lead">
-                  Licenças e onboarding para preparar a tua operação. Explora a
-                  plataforma, conhece as condições e acompanha cada etapa com
-                  clareza.
+                  Explora o painel, encontra a licença indicada para a tua
+                  operação e acompanha a ativação da conta.
                 </p>
                 <ul className="hero-benefits">
                   <li>
@@ -83,15 +79,15 @@ export default function HomePage() {
                 </ul>
                 <div className="hero-ctas">
                   <Link className="btn btn-primary" href="/register">
-                    Começar no MBWAY.PRO <Icon name="arrow" size={18} />
+                    Criar conta DEMO <Icon name="arrow" size={18} />
                   </Link>
                   <Link className="btn btn-outline" href="/demo">
                     <Icon name="play" size={17} /> Ver demonstração
                   </Link>
                 </div>
                 <p className="hero-disclaimer">
-                  Processamento sujeito a integração, homologação e validação da
-                  conta.
+                  <Icon name="shield" size={16} /> Processamento de clientes
+                  sujeito a homologação e validação.
                 </p>
               </div>
               <DashboardPreview />
@@ -99,6 +95,22 @@ export default function HomePage() {
           </div>
         </section>
         <div className="landing-body">
+          <section
+            className="payment-section"
+            id="metodos"
+            aria-labelledby="payment-heading"
+          >
+            <div className="ruled-heading">
+              <span />
+              <h2 id="payment-heading">Meios de pagamento</h2>
+              <span />
+            </div>
+            <p className="payment-context">
+              Licenças: consulta os meios no checkout. Processamento de
+              clientes: ainda indisponível nesta fase.
+            </p>
+            <PaymentBrandRail />
+          </section>
           <section
             className="copilot-strip"
             aria-labelledby="copilot-strip-heading"
@@ -128,22 +140,6 @@ export default function HomePage() {
                 Abrir guia <Icon name="arrow" size={15} />
               </OpenCopilot>
             </div>
-          </section>
-          <section
-            className="payment-section"
-            id="metodos"
-            aria-labelledby="payment-heading"
-          >
-            <div className="ruled-heading">
-              <span />
-              <h2 id="payment-heading">Um ecossistema de possibilidades</h2>
-              <span />
-            </div>
-            <p className="payment-context">
-              Licenças: consulta os meios no checkout. Processamento de
-              clientes: ainda indisponível nesta fase.
-            </p>
-            <PaymentBrandRail />
           </section>
           <section
             className="onboarding-strip"

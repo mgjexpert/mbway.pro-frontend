@@ -38,8 +38,11 @@ for (const [name, viewport] of Object.entries(sizes))
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "Rotas de pagamento",
+      "Prepara o teu negócio",
     );
+    await expect(
+      page.locator('[data-landing="design-003"] .product-preview'),
+    ).toBeVisible();
     await expect(
       page.getByText("Os planos estarão disponíveis em breve."),
     ).toBeVisible();
@@ -302,7 +305,9 @@ test("checkout shows PIX while pending and hides it after confirmed payment", as
   await expect(page.getByLabel("PIX copia e cola")).toBeVisible();
   orderStatus = "PAID";
   await page.getByRole("button", { name: "Atualizar estado" }).click();
-  await expect(page.getByText("Pagamento confirmado.", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("Pagamento confirmado.", { exact: true }),
+  ).toBeVisible();
   await expect(page.getByLabel("PIX copia e cola")).toHaveCount(0);
   await expect(page.getByText(/Conta ativada/)).toHaveCount(0);
 });

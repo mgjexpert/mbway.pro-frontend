@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./mbpro.css";
 import "./premium.css";
+import "./public-landing.css";
 import { MerchantProvider } from "@/components/merchant-context";
 import { Copilot } from "@/components/copilot";
 

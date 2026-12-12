@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/release-smoke.yml'
       - 'scripts/release-smoke.mjs'
+      - 'scripts/capture-public-landing.mjs'
   push:
     branches: [main]
   workflow_dispatch:
@@ -31,3 +32,18 @@ jobs:
           node-version: 22
       - name: Check public sites and API without credentials
         run: node scripts/release-smoke.mjs "${{ matrix.target }}"
+      - name: Render the published landing page
+        if: matrix.target == 'frontend' && github.event_name != 'pull_request'
+        env:
+          NODE_PATH: ${{ runner.temp }}/mbpro-browser/node_modules
+        run: |
+          npm install --prefix "${{ runner.temp }}/mbpro-browser" --no-audit --no-fund playwright@1.58.2
+          "${{ runner.temp }}/mbpro-browser/node_modules/.bin/playwright" install chromium
+          node scripts/capture-public-landing.mjs
+      - name: Upload desktop and mobile captures
+        if: matrix.target == 'frontend' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mbway-public-landing
+          path: public-landing-evidence/
+          retention-days: 14

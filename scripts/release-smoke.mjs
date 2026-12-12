@@ -3,12 +3,19 @@ import assert from "node:assert/strict";
 const site = "https://mbway.pro";
 const api = "https://api.mbway.pro";
 const isProductionRelease = process.env.GITHUB_EVENT_NAME === "push";
+const verifyPublishedDesign = isProductionRelease || process.env.GITHUB_EVENT_NAME === "workflow_dispatch";
 const allChecks = [
-  ["Landing", site, "/", 200, async r => assert.ok(/MBWAY\.PRO/i.test(await r.text()), "Marca ausente.")],
+  ["Landing", site, "/", 200, async r => {
+    const html = await r.text();
+    assert.ok(/MBWAY\.PRO/i.test(html), "Marca ausente.");
+    const hasNewHero = html.includes('data-landing="design-003"') && html.includes("Prepara o teu negócio");
+    report(`Homepage publicada: ${hasNewHero ? "abertura DESIGN-003" : "abertura anterior"}`);
+    if (verifyPublishedDesign) assert.ok(hasNewHero, "A homepage ainda serve a abertura anterior.");
+  }],
   ["Login", site, "/login", 200, async r => {
     const html = await r.text();
     assert.ok(html.includes("<form"), "Formulário ausente.");
-    if (isProductionRelease) assert.ok(html.includes("premium-auth"), "Versão DESIGN-003 ainda não servida.");
+    if (verifyPublishedDesign) assert.ok(html.includes("premium-auth"), "Versão DESIGN-003 ainda não servida.");
   }],
   ["Registo", site, "/register", 200, async r => assert.ok((await r.text()).includes("<form"), "Formulário ausente.")],
   ["Catálogo no site", site, "/api/plans", 200, async r => {
