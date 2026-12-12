@@ -1,0 +1,30 @@
+const { defineConfig } = require("@playwright/test");
+module.exports = defineConfig({
+  testDir: ".",
+  testMatch: "design-002.spec.cjs",
+  workers: 1,
+  retries: 0,
+  timeout: 30000,
+  outputDir: "/workspace/mbway-visual-tools/design-002/results",
+  reporter: [
+    ["list"],
+    [
+      "html",
+      {
+        outputFolder: "/workspace/mbway-visual-tools/design-002/report",
+        open: "never",
+      },
+    ],
+  ],
+  use: {
+    baseURL: "http://localhost:3000",
+    locale: "pt-PT",
+    timezoneId: "Europe/Lisbon",
+    reducedMotion: "reduce",
+    trace: "retain-on-failure",
+    launchOptions: {
+      executablePath: "/usr/bin/chromium",
+      args: ["--no-sandbox"],
+    },
+  },
+});
