@@ -25,3 +25,13 @@ Next.js App Router, TypeScript, Tailwind CSS, accessible component primitives, s
 - Candidate references: High Contrast Landing Page, AI System Configuration Console, Glassmorphism Dashboard: Frosted Sunrise Analytics UI.
 
 Do not copy a reference wholesale. Create a coherent MBWAY.PRO design system that borrows the useful visual principles and adapts them to fintech trust, conversion and operational clarity.
+
+## Release 001
+
+Instala com `npm ci`. Executa `npm run typecheck` e `npm run build` antes do Preview. O proxy da aplicação usa `MBWAY_BACKEND_URL` no servidor. O acesso público ao catálogo depende da configuração da API.
+
+- [Guia para merchants](docs/MERCHANT-GUIDE.md)
+- [Guia para developers](docs/DEVELOPER-GUIDE.md)
+- [Design System](docs/design/DESIGN-SYSTEM.md)
+- [Relatório da release](docs/FINAL-RELEASE-REPORT.md)
+- [Deployment e rollback](docs/DEPLOYMENT-AND-ROLLBACK.md)

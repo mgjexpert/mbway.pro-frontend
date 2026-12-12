@@ -86,3 +86,7 @@ MBPRO_TEST_URL=http://localhost:3005 NODE_PATH=/workspace/mbway-visual-tools/nod
 ```
 
 Ferramentas QA isoladas: Playwright 1.66.0, axe 4.14.1, Chromium do sistema. Nenhuma dependência runtime adicionada, nenhum lockfile/política de pacote alterado. Evidências e limitações em `DESIGN-003-REPORT.md`. A auditoria automática não substitui certificação integral de acessibilidade ou testes reais contra produção.
+
+## Final Release 001
+
+Consulta as [regras de marca](BRAND-GUIDELINES.md), o [sistema de movimento](MOTION-SYSTEM.md) e o [relatório de publicação](../FINAL-RELEASE-REPORT.md) para o estado da implementação e as evidências de verificação.
