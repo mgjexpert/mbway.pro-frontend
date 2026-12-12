@@ -126,6 +126,22 @@ export function MerchantProvider({ children }: { children: ReactNode }) {
   );
 }
 export const useMerchant = () => useContext(MerchantContext);
+const accountLabels: Record<string, string> = {
+  DEMO: "DEMO",
+  ACTIVE: "Ativa",
+  PAID_PENDING_REVIEW: "Em validação",
+  PENDING: "Em preparação",
+  ONBOARDING: "Em onboarding",
+  PENDING_ONBOARDING: "Em onboarding",
+  RESERVATION_PENDING: "Pagamento pendente",
+  RESERVATION_PAID: "Em validação",
+  SUSPENDED: "Suspensa",
+  REJECTED: "Revisão necessária",
+  BLOCKED: "Restrita",
+  CLOSED: "Encerrada",
+  RESTRICTED: "Restrita",
+};
+
 export function accountPresentation(merchant?: Merchant) {
   const status = merchant?.status;
   const restricted = [
@@ -135,25 +151,12 @@ export function accountPresentation(merchant?: Merchant) {
     "CLOSED",
     "RESTRICTED",
   ].includes(status ?? "");
-  const demo = !restricted && (merchant?.is_demo === true || status === "DEMO");
+  // An explicit server status takes precedence over retained demo access.
+  const demo = status === "DEMO" || (!status && merchant?.is_demo === true);
   return {
     demo,
     restricted,
-    active: !demo && status === "ACTIVE",
-    label: demo
-      ? "DEMO"
-      : ((
-          {
-            ACTIVE: "Ativa",
-            PAID_PENDING_REVIEW: "Em validação",
-            PENDING: "Em preparação",
-            ONBOARDING: "Em onboarding",
-            SUSPENDED: "Suspensa",
-            REJECTED: "Revisão necessária",
-            BLOCKED: "Restrita",
-            CLOSED: "Encerrada",
-            RESTRICTED: "Restrita",
-          } as Record<string, string>
-        )[status ?? ""] ?? "Por confirmar"),
+    active: status === "ACTIVE",
+    label: demo ? "DEMO" : (accountLabels[status ?? ""] ?? "Por confirmar"),
   };
 }

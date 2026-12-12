@@ -40,3 +40,7 @@ Read README.md and docs/IMPLEMENTATION-BRIEF.md before implementation.
 ## Design
 
 Use the research synthesis in docs/IMPLEMENTATION-BRIEF.md. Build a coherent MBWAY.PRO visual system rather than copying reference templates. Public landing should feel premium/editorial; merchant dashboard should be calm and data-first; admin can be denser and more technical.
+
+## Release 001
+
+Use `npm ci` with the committed lockfile. Review [deployment gates](docs/DEPLOYMENT-AND-ROLLBACK.md) and [test evidence](docs/TEST-REPORT.md). Treat merchant lifecycle status as authoritative when demo access is retained during review. Keep payment processing clearly unavailable until the backend enables and verifies the production capability.

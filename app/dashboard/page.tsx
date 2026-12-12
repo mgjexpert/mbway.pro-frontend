@@ -119,7 +119,7 @@ export default function DashboardPage() {
               : state.restricted
                 ? "Consulta o suporte para conhecer os próximos passos."
                 : state.active
-                  ? "A disponibilidade de processamento depende das permissões da tua conta."
+                  ? "As licenças ativas estão disponíveis no painel. O processamento de clientes está em preparação."
                   : "A ativação depende da confirmação financeira e das validações aplicáveis."}
           </span>
         </span>
@@ -160,16 +160,12 @@ export default function DashboardPage() {
             Processamento
           </span>
           <strong className="metric-status">
-            {state.demo
-              ? "Simulado"
-              : merchant?.processing_enabled === true && state.active
-                ? "Autorizado"
-                : "Indisponível"}
+            {state.demo ? "Simulado" : "Indisponível"}
           </strong>
           <small>
             {state.demo
               ? "Sem transações reais"
-              : "Estado devolvido pelo servidor"}
+              : "Processamento de clientes em preparação"}
           </small>
         </Card>
         <Card>
