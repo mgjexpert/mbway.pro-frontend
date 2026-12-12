@@ -1,5 +1,55 @@
 import type { CSSProperties, ReactNode } from "react";
 const paths: Record<string, ReactNode> = {
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="m4 7 8 6 8-6" />
+    </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="7" r="4" />
+      <path d="M4 22v-3a8 8 0 0 1 16 0v3" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  "eye-off": (
+    <>
+      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM3 3l18 18" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="10" cy="10" r="7" />
+      <path d="m15 15 6 6" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M3 3v18h18M7 16v-4m5 4V7m5 9v-6" />
+    </>
+  ),
+  book: (
+    <>
+      <path d="M12 5v16M2 3c4-1 7 0 10 2 3-2 6-3 10-2v17c-4-1-7-1-10 1-3-2-6-2-10-1V3Z" />
+    </>
+  ),
+  refresh: (
+    <>
+      <path d="M20 8a9 9 0 1 0 1 8M20 2v6h-6" />
+    </>
+  ),
+  collapse: (
+    <>
+      <rect x="2" y="3" width="20" height="18" rx="3" />
+      <path d="M8 3v18m8-13-4 4 4 4" />
+    </>
+  ),
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   chevron: <path d="m9 5 7 7-7 7" />,
   down: <path d="m6 9 6 6 6-6" />,

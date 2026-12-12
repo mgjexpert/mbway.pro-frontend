@@ -6,3 +6,5 @@ Origem: pacotes Fontsource publicados no registry.npmjs.org, obtidos com npm pac
 - @fontsource-variable/dm-sans 5.3.1; ficheiro `dm-sans-latin-wght-normal.woff2` (36 932 bytes), licença em DM-Sans-LICENSE.txt.
 
 Apenas subconjuntos Latin normais usados pela interface portuguesa. Sem chamadas externas ao Google Fonts. Não foram adicionadas dependências ao package.json.
+
+DESIGN-003: Inter Tight variável, Latin normal (100–900), obtido de `@fontsource-variable/inter-tight@5.3.1`. Ficheiro `inter-tight-latin-variable.woff2`; licença `Inter-Tight-OFL.txt`. Utilização local no login, registo, workspace e identidade, sem requests a serviços externos.
